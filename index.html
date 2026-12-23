@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AVF Studios — Creative Production</title>
+  <meta name="description" content="AVF Studios is a creative production studio based in Durg, Chhattisgarh, specializing in filmmaking, commercial production, and post-production.">
+  <meta name="theme-color" content="#1A1A1C">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/icono-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:title" content="AVF Studios — Creative Production">
+  <meta property="og:description" content="Filmmaking, commercial production and post-production in Durg, Chhattisgarh.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://theavfstudios.com/">
+  <meta property="og:image" content="https://theavfstudios.com/assets/img/avf-hero-headroom.webp">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://theavfstudios.com/">
+  <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/InterTight-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=avf-original-intro-25">
+  <style>
+/* Se inserta dentro de <head> de cada página (construir.py, {{VT_CSS}}):
+   el navegador tiene que conocer estas reglas antes de pintar la página nueva. */
+/* Cambio de página portafolio <-> Trabajos (View Transitions; 30/11, segunda versión).
+   Tres tiempos seguidos, 1,7 s en total, cada uno con la curva cubic-bezier(.83,0,.17,1):
+   1) la página actual se encoge a 0,86; 2) sale hacia arriba mientras la nueva
+   entra desde abajo, también a 0,86; 3) la nueva crece hasta llenar la pantalla.
+   Debajo, el negro de la web. Al volver, el mismo movimiento hacia abajo. */
+@view-transition { navigation: auto; }
+::view-transition { background: var(--ink); }
+html:active-view-transition-type(shift, shift-back)::view-transition-old(root),
+html:active-view-transition-type(shift, shift-back)::view-transition-new(root) {
+  animation-duration: 1.7s; animation-timing-function: linear; animation-fill-mode: both; mix-blend-mode: normal;
+  transform-origin: 50% 50%;
+}
+html:active-view-transition-type(shift)::view-transition-old(root) { animation-name: pg-out; }
+html:active-view-transition-type(shift)::view-transition-new(root) { animation-name: pg-in; }
+html:active-view-transition-type(shift-back)::view-transition-old(root) { animation-name: pg-out-back; }
+html:active-view-transition-type(shift-back)::view-transition-new(root) { animation-name: pg-in-back; }
+@keyframes pg-out {
+  0% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  32% { transform: translateY(0) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  68%, 100% { transform: translateY(-100%) scale(.86); visibility: hidden; }
+}
+@keyframes pg-in {
+  0%, 32% { transform: translateY(100%) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  68% { transform: translateY(0) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes pg-out-back {
+  0% { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  32% { transform: translateY(0) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  68%, 100% { transform: translateY(100%) scale(.86); visibility: hidden; }
+}
+@keyframes pg-in-back {
+  0%, 32% { transform: translateY(-100%) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  68% { transform: translateY(0) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
+  100% { transform: translateY(0) scale(1); }
+}
+/* mientras main.js coloca la página al volver de Trabajos (ver la cabecera de index) */
+html.vt-hold body { background: var(--vt-bg, #F5F4F1) !important; }
+html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibility: hidden !important; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+  </style>
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      // 02/12: móvil (menos de 900 px de ancho al cargar): mismas animaciones con
+      // ajustes propios (sin «Sobre mí», textos y fotos a su medida). Todo lo de
+      // móvil cuelga de html.mob; el ordenador no cambia.
+      // --vh0: alto de pantalla al cargar; no cambia cuando la barra del navegador se esconde
+      if (window.innerWidth < 900) { d.classList.add('mob'); d.style.setProperty('--vh0', window.innerHeight + 'px'); }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('has-motion');
+        // si se llega desde la transición entre páginas, la cortina tapa desde el primer momento
+        try { if (sessionStorage.getItem('pt')) d.classList.add('pt-on'); } catch (e) { /* sin almacenamiento */ }
+        // al llegar con la transición entre páginas, el navegador no pinta la página
+        // nueva hasta que main.js la ha colocado (sección de vuelta, ficha, etc.):
+        // así la transición enseña la página ya en su sitio y no salta después
+        // 30/11: al volver de Trabajos, la página se queda tapada con el color de la
+        // sección de destino hasta que main.js la coloca. Si el navegador la pinta
+        // antes (scripts lentos), se ve ese color y no la portada un instante
+        try { if (sessionStorage.getItem('vt')) { d.classList.add('vt-hold'); var vb = sessionStorage.getItem('volverVt') || sessionStorage.getItem('volverBg'); if (vb) d.style.setProperty('--vt-bg', vb); setTimeout(function () { d.classList.remove('vt-hold'); }, 6000); } } catch (e) { /* nada */ }
+        try { if (sessionStorage.getItem('vt')) { var lx = document.createElement('link'); lx.rel = 'expect'; lx.href = '#vt-listo'; lx.setAttribute('blocking', 'render'); document.head.appendChild(lx); } } catch (e) { /* nada */ }
+        // 24/11: entrada al abrir la web (sin venir de Trabajos ni a una sección
+        // concreta): la página aparece por una ventana que nace donde va el menú
+        try { if (!location.hash && !sessionStorage.getItem('pt') && !sessionStorage.getItem('vt')) d.classList.add('ld-on'); } catch (e) { if (!location.hash) d.classList.add('ld-on'); }
+        // transición «shift» (cambio de página con View Transitions): solo cuando
+        // la ha pedido la web (ir a Trabajos o volver); el resto, sin animación
+        // también con las flechas atrás/adelante del navegador entre las dos páginas
+        function vtNav(from, to, type) {
+          if (type !== 'traverse' || !from || !to) return null;
+          var a = /trabajos\.html/.test(from), z = /trabajos\.html/.test(to);
+          return a && !z ? 'shift-back' : (!a && z ? 'shift' : null);
+        }
+        window.addEventListener('pagereveal', function (ev) {
+          if (!ev.viewTransition) return;
+          var t = null;
+          try { t = sessionStorage.getItem('vt'); sessionStorage.removeItem('vt'); } catch (e) { t = null; }
+          try { var ac = window.navigation && navigation.activation; if (!t && ac) t = vtNav(ac.from && ac.from.url, location.href, ac.navigationType); } catch (e) { /* nada */ }
+          if (t) { ev.viewTransition.types.add(t); d.classList.add('vt-in'); } else ev.viewTransition.skipTransition();
+        });
+        window.addEventListener('pageswap', function (ev) {
+          if (!ev.viewTransition) return;
+          var t = null;
+          try { t = sessionStorage.getItem('vt'); } catch (e) { t = null; }
+          try { if (!t && ev.activation) t = vtNav(location.href, ev.activation.entry && ev.activation.entry.url, ev.activation.navigationType); } catch (e) { /* nada */ }
+          if (t) ev.viewTransition.types.add(t); else ev.viewTransition.skipTransition();
+        });
+        // Red de seguridad: si las animaciones no llegan a funcionar, se muestra todo
+        // sin animar. Solo salta si los scripts fallan (DOMContentLoaded llega después de
+        // ejecutarlos) o si a los 15 s aún no han llegado; antes saltaba a los 4 s y, con
+        // conexión lenta, dejaba la web a medias (30/11). window.__sinAnim avisa a main.js.
+        var sinAnim = function () { if (!window.gsap || !window.__ready) { window.__sinAnim = true; d.classList.remove('has-motion', 'pt-on', 'ld-on', 'vt-hold'); } };
+        document.addEventListener('DOMContentLoaded', function () { setTimeout(sinAnim, 0); });
+        setTimeout(sinAnim, 15000);
+        setTimeout(function () { if (!window.__ldGo) d.classList.remove('ld-on'); }, 4000);
+      }
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+<div class="pt" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr" data-hdr>
+  <div class="hdr__right">
+    <nav class="island" data-island aria-label="Main menu">
+      <button class="island__bar" type="button" aria-expanded="false" aria-controls="menu-list">
+        <span class="island__now">Menu</span>
+        <span class="island__dot" aria-hidden="true"></span>
+      </button>
+      <div class="island__panel">
+        <div class="island__head"><span>Sections</span><button class="island__close" type="button">Close</button></div>
+        <ul class="island__list" id="menu-list">
+          <li><a href="#inicio" data-go="inicio"><span>01</span>Home</a></li><li><a href="#enfoque" data-go="enfoque"><span>02</span>Approach</a></li><li><a href="#sobre-mi" data-go="sobre-mi"><span>03</span>About us</a></li><li><a href="#mejores-videos" data-go="mejores-videos"><span>04</span>Featured videos</a></li><li><a href="#marcas" data-go="marcas"><span>05</span>Results</a></li><li><a href="#servicios" data-go="servicios"><span>06</span>Services</a></li><li><a href="#proceso" data-go="proceso"><span>07</span>Process</a></li><li><a href="#tarifas" data-go="tarifas"><span>08</span>Behind the scenes</a></li><li><a href="#contacto" data-go="contacto"><span>09</span>Contact</a></li><li class="island__work"><a href="trabajos.html" data-go="trabajos"><span>11</span>Work<i class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li>
+        </ul>
+      </div>
+    </nav>
+    <a class="cta-btn" href="#contacto" data-go="contacto">Contact<span class="cta-btn__ic" aria-hidden="true">
+      <svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. Portada → Enfoque → Sobre mí ============ -->
+<section class="intro" id="inicio" data-theme="dark" data-name="Inicio" aria-label="Portada">
+  <div class="intro__stage">
+    <div class="intro__hero cinematic-hero">
+      <div class="intro__media">
+        <!-- Cuando tengas el vídeo de portada: sustituye la imagen por
+             <video src="assets/video/portada.mp4" poster="assets/img/portada.webp" autoplay muted loop playsinline></video> -->
+        <img src="assets/img/avf-hero-headroom.webp" alt="Cinematographer working with a cinema camera in a warmly lit studio" width="1672" height="941" fetchpriority="high">
+      </div>
+      <div class="cinematic-hero__decor" aria-hidden="true">
+        <span class="cinematic-hero__outline">CINEMATIC</span>
+        <span class="cinematic-hero__corner cinematic-hero__corner--tl"></span>
+        <span class="cinematic-hero__corner cinematic-hero__corner--tr"></span>
+        <span class="cinematic-hero__corner cinematic-hero__corner--bl"></span>
+        <span class="cinematic-hero__corner cinematic-hero__corner--br"></span>
+        <span class="cinematic-hero__readout"><b>● REC</b> · 24 FPS<br>4K RAW</span>
+      </div>
+      <div class="intro__row">
+        <div class="intro__id">
+          <h1 class="intro__name"><img src="assets/img/avf-gold-logo.webp" alt="AVF Studios" fetchpriority="high"></h1>
+          <p class="cinematic-hero__headline">Stories in <em>Motion.</em></p>
+          <p class="intro__tag">Film &amp; Post-Production</p>
+          <p class="intro__soc"><a href="https://youtube.com/playlist?list=PLzLzzfbcCUXp7XXc_8rEUxQbbPR1Gi-3j" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <div class="intro__side" aria-hidden="true">
+          <p>Portfolio<br>2026</p>
+          <p class="intro__scroll">Scroll <span>↓</span></p>
+        </div>
+      </div>
+      <div class="intro__veil" aria-hidden="true"><canvas></canvas></div>
+    </div>
+
+    <div class="focus" id="enfoque" data-name="Approach" role="region" aria-label="Approach">
+      <div class="focus__inner">
+        <div class="focus__tags"><span>Our approach</span><span>Our vision</span></div>
+        <p class="focus__text"><span class="focus__thumb" aria-hidden="true"><img src="assets/img/avf-about-wide.webp" alt=""></span>Every story starts with a vision. We bring it to life through cinematic craft.</p>
+      </div>
+    </div>
+    <div class="about" id="sobre-mi" data-name="Sobre mí">
+      <div class="about__frame" aria-hidden="true">
+        <div class="about__half about__half--l"><div class="about__pic"><img src="assets/img/avf-about-wide.webp" alt=""></div></div>
+        <div class="about__half about__half--r"><div class="about__pic"><img src="assets/img/avf-about-wide.webp" alt=""></div></div>
+      </div>
+      <div class="about__grid">
+        <div class="about__photo"><img src="assets/img/avf-about-wide.webp" alt="Cinematographer operating a cinema camera in black and white" loading="lazy"></div>
+        <div class="about__copy">
+          <h2 class="label">About us</h2>
+          <p>AVF Studios is a creative production studio specializing in filmmaking, commercial production, and post-production.</p>
+          <p>We bring stories to life through cinematic visuals, creative direction, editing, colour grading, VFX, and sound design.</p>
+          <nav class="about__links footer__links" aria-label="Social links and email">
+            <a class="soc" href="https://youtube.com/playlist?list=PLzLzzfbcCUXp7XXc_8rEUxQbbPR1Gi-3j" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>YouTube</a>
+        
+        <a class="soc" href="mailto:Theavfstudio@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Theavfstudio@gmail.com</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. Mejores vídeos ============ -->
+<section class="best" id="mejores-videos" data-theme="light" data-name="Mejores vídeos">
+  <div class="wrap">
+    <div class="stack" data-stack>
+      <h2 class="best__title"><span class="best__t1">Featured</span> <span class="best__t2">videos</span></h2>
+      <button class="stack__close" type="button" aria-label="Cerrar la galería"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <article class="stack__card" data-i="0" data-youtube-url="https://youtu.be/sr2Yht9-VEA" data-orient="horizontal" tabindex="0" role="button" aria-label="RED DIAMOND Official Teaser">
+<img src="assets/img/red-diamond-teaser.jpg" alt="" loading="eager" decoding="async">
+<span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+<template><div class="meta"><span class="chip chip--magma">Filmmaking</span><span class="chip">Official Teaser</span></div><h3>RED DIAMOND</h3><p class="desc">Official Teaser on YouTube.</p></template>
+</article>
+<article class="stack__card" data-i="1" data-youtube-url="https://youtu.be/RHsgjfvh6_I" data-orient="horizontal" tabindex="0" role="button" aria-label="RED DIAMOND Video 2">
+<img src="assets/img/red-diamond-RHsgjfvh6_I.jpg" alt="" loading="eager" decoding="async">
+<span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+<template><div class="meta"><span class="chip chip--magma">Filmmaking</span><span class="chip">Video 2</span></div><h3>RED DIAMOND</h3><p class="desc">Video 2 on YouTube.</p></template>
+</article>
+<article class="stack__card" data-i="2" data-youtube-url="https://youtu.be/ReYaBsr0AXs" data-orient="horizontal" tabindex="0" role="button" aria-label="RED DIAMOND Video 3">
+<img src="assets/img/red-diamond-ReYaBsr0AXs.jpg" alt="" loading="eager" decoding="async">
+<span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+<template><div class="meta"><span class="chip chip--magma">Filmmaking</span><span class="chip">Video 3</span></div><h3>RED DIAMOND</h3><p class="desc">Video 3 on YouTube.</p></template>
+</article>
+<article class="stack__card" data-i="3" data-youtube-url="https://youtu.be/2zVCJ6DrY6w" data-orient="horizontal" tabindex="0" role="button" aria-label="RED DIAMOND Video 4">
+<img src="assets/img/red-diamond-2zVCJ6DrY6w.jpg" alt="" loading="eager" decoding="async">
+<span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+<template><div class="meta"><span class="chip chip--magma">Filmmaking</span><span class="chip">Video 4</span></div><h3>RED DIAMOND</h3><p class="desc">Video 4 on YouTube.</p></template>
+</article>
+<article class="stack__card" data-i="4" data-youtube-url="https://youtu.be/wPaeBWHm3wc" data-orient="horizontal" tabindex="0" role="button" aria-label="RED DIAMOND Video 5">
+<img src="assets/img/red-diamond-wPaeBWHm3wc.jpg" alt="" loading="eager" decoding="async">
+<span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+<template><div class="meta"><span class="chip chip--magma">Filmmaking</span><span class="chip">Video 5</span></div><h3>RED DIAMOND</h3><p class="desc">Video 5 on YouTube.</p></template>
+</article>
+
+      
+      
+      
+      
+      
+      <div class="stack__info" aria-live="polite"></div>
+      <p class="stack__hint">Click to view</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2b. Marcas y resultados ============
+     Donut de logos (gira al deslizar, en el sentido del scroll) + cifras.
+     Las cifras vienen de la web actual (sección «Mis resultados en redes»).
+     Para cambiar una cifra: data-to (número), data-dec (decimales) y el texto que
+     se ve sin animación. --h es la altura relativa de cada logo. -->
+<section class="brands" id="marcas" data-theme="light" data-name="Resultados">
+  <div class="ring" aria-label="Marcas con las que he trabajado: DJI, ZZEN Labs, CUPRA, Volkswagen, Revolut, Repsol, eToro, MyPlesh, Wallapop, RYSES" role="img">
+    <div class="ring__tilt">
+      <div class="ring__spin">
+        <span class="ring__it" style="--h:32"><img src="assets/img/marcas/dji.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:27"><img src="assets/img/marcas/zzen-labs.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:15"><img src="assets/img/marcas/cupra.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:40"><img src="assets/img/marcas/volkswagen.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:24"><img src="assets/img/marcas/revolut.svg" alt="" draggable="false"></span>
+        <span class="ring__it" data-tone="gris" style="--h:32"><img src="assets/img/marcas/repsol.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:30"><img src="assets/img/marcas/etoro.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:28"><img src="assets/img/marcas/myplesh.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:30"><img src="assets/img/marcas/wallapop.svg" alt="" draggable="false"></span>
+        <span class="ring__it" style="--h:26"><img src="assets/img/marcas/ryses.svg" alt="" draggable="false"></span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="qa__head">
+      <h2 class="label">Brands and results</h2>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat__n">01</span><p class="stat__v"><span class="stat__num" data-to="6.6" data-dec="1">6,6</span>&nbsp;M</p><p class="stat__t">YouTube views in 28 days</p></div>
+      <div class="stat"><span class="stat__n">02</span><p class="stat__v">+<span class="stat__num" data-to="132000">132.000</span></p><p class="stat__t">Instagram interactions in 90 days</p></div>
+      <div class="stat"><span class="stat__n">03</span><p class="stat__v"><span class="stat__num" data-to="25000">25.000</span></p><p class="stat__t">Followers across Instagram and TikTok</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. Servicios ============ -->
+<section class="services" id="servicios" data-theme="light" data-name="Servicios">
+  <div class="services__stage">
+    <div class="services__title">
+      <h2 class="services__word">Services</h2>
+    </div>
+    <div class="svc-cards">
+      <article class="svc-card">
+        <div class="svc-card__pic"><img src="assets/img/avf-service-production.webp" alt="Cinematographer operating a cinema camera on a warmly lit film set" width="832" height="466" loading="lazy"></div>
+        <div class="svc-card__body">
+          <div class="svc-card__top"><span>01</span></div>
+          <div>
+            <h3>Film &amp; Commercial Production</h3>
+            <p>Cinematic films and branded content.</p>
+          </div>
+          <a class="soc svc-card__go" href="trabajos.html">View examples<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+<article class="svc-card">
+        <div class="svc-card__pic"><img src="assets/img/avf-service-grading.webp" alt="Colourist grading a cinematic scene in an editing suite" width="832" height="466" loading="lazy"></div>
+        <div class="svc-card__body">
+          <div class="svc-card__top"><span>02</span></div>
+          <div>
+            <h3>Editing &amp; Colour Grading</h3>
+            <p>Precision editing and cinematic colour.</p>
+          </div>
+          <a class="soc svc-card__go" href="trabajos.html">View examples<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+<article class="svc-card">
+        <div class="svc-card__pic"><img src="assets/img/avf-service-vfx.webp" alt="VFX artist compositing a film shot on studio monitors" width="832" height="466" loading="lazy"></div>
+        <div class="svc-card__body">
+          <div class="svc-card__top"><span>03</span></div>
+          <div>
+            <h3>VFX &amp; Motion Design</h3>
+            <p>Visual effects, animation and graphics.</p>
+          </div>
+          <a class="soc svc-card__go" href="trabajos.html">View examples<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+<article class="svc-card">
+        <div class="svc-card__pic"><img src="assets/img/avf-service-sound.webp" alt="Sound post-production studio with mixing console and recording microphone" width="832" height="466" loading="lazy"></div>
+        <div class="svc-card__body">
+          <div class="svc-card__top"><span>04</span></div>
+          <div>
+            <h3>Creative Post-Production</h3>
+            <p>Sound, AI, localization and final delivery.</p>
+          </div>
+          <a class="soc svc-card__go" href="trabajos.html">View examples<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. Proceso ============ -->
+<section class="process" id="proceso" data-theme="light" data-name="Proceso">
+  <div class="process__stage"><div class="wrap">
+    <header class="sec-head process__head">
+      <h2 class="label">Process</h2>
+    </header>
+    <div class="rail">
+      <div class="rail__track" aria-hidden="true"><div class="rail__fill"></div><span class="rail__dot"></span></div>
+      <ol class="rail__steps">
+        <li class="step"><figure class="step__pic"><span class="step__symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M8 14a7 7 0 1 1 8 0c-1.5 1-2 2-2 3h-4c0-1-.5-2-2-3Z"/></svg></span></figure><span class="step__n">01</span><h3 class="step__name">Concept</h3><p>Define the story and creative vision.</p></li>
+        <li class="step"><figure class="step__pic"><span class="step__symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 4-1 12-12-4-4L4 15zM14 5l4 4"/></svg></span></figure><span class="step__n">02</span><h3 class="step__name">Plan</h3><p>Script, schedule and prepare the shoot.</p></li>
+        <li class="step"><figure class="step__pic"><span class="step__symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="3"/><circle cx="12" cy="14" r="4"/><path d="M7 7l2-4h6l2 4"/></svg></span></figure><span class="step__n">03</span><h3 class="step__name">Shoot</h3><p>Capture cinematic visuals on set.</p></li>
+        <li class="step"><figure class="step__pic"><span class="step__symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v12H3zM3 9l17-5-1-4L2 5zM7 4l3 4M14 2l3 4"/></svg></span></figure><span class="step__n">04</span><h3 class="step__name">Edit</h3><p>Edit, grade and design the sound.</p></li>
+        <li class="step"><figure class="step__pic"><span class="step__symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 10 20-8-8 20-4-8-8-4ZM10 14 22 2"/></svg></span></figure><span class="step__n">05</span><h3 class="step__name">Deliver</h3><p>Deliver the final film and formats.</p></li>
+      </ol>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 5. Tarifas ============ -->
+<section class="bts-section" id="tarifas" data-theme="light" data-name="Behind the scenes">
+  <div class="bts-section__inner">
+    <div class="bts-section__visual"><img src="assets/img/avf-service-production.webp" alt="Illustrative cinematic film set" loading="lazy"><span>AVF / ON SET</span></div>
+    <div class="bts-section__copy"><p class="bts-section__eyebrow">AVF Studios</p><h2>Behind the scenes</h2><p>Explore the craft, crews and moments behind our productions.</p><a class="soc" href="trabajos.html">Explore our work →</a><p class="bts-section__note">BTS films coming soon.</p></div>
+  </div>
+</section>
+
+<!-- ============ 6. Contacto ============ -->
+<section class="contact" id="contacto" data-theme="light" data-name="Contacto">
+  <div class="wrap contact__stage">
+    <h2 class="contact__word">Contact</h2>
+    <div class="form-card">
+      <div class="form-card__head">
+        <h3>Tell us about your project</h3>
+      </div>
+      <form class="form-grid" action="enviar.php" method="post" data-form novalidate>
+        <div class="f">
+          <label for="f-nombre">Name *</label>
+          <input id="f-nombre" name="nombre" type="text" placeholder="Your name" required maxlength="120" autocomplete="name">
+        </div>
+        <div class="f">
+          <label for="f-email">Email *</label>
+          <input id="f-email" name="email" type="email" placeholder="you@company.com" required maxlength="160" autocomplete="email">
+        </div>
+        <div class="f">
+          <label for="f-presupuesto">Budget</label>
+          <select id="f-presupuesto" name="presupuesto">
+            <option value="">Choose an option</option>
+            <option value="Film &amp; Commercial Production" data-fee="ugc">Film &amp; Commercial Production</option>
+            <option value="Editing &amp; Colour Grading" data-fee="pack">Editing &amp; Colour Grading</option>
+            <option value="VFX &amp; Motion Design" data-fee="cine">VFX &amp; Motion Design</option>
+            <option value="Creative Post-Production" data-fee="redes">Creative Post-Production</option>
+            <option value="No estoy seguro todavía">Not sure yet</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="f-servicio">Service</label>
+          <select id="f-servicio" name="servicio">
+<option value="">What do you need?</option>
+<option>Film &amp; Commercial Production</option><option>Editing &amp; Colour Grading</option><option>VFX &amp; Motion Design</option><option>Creative Post-Production</option>
+            
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="f f--full">
+          <label for="f-detalles">Project details *</label>
+          <textarea id="f-detalles" name="mensaje" placeholder="Goals, timelines and anything else we should know" required maxlength="5000"></textarea>
+        </div>
+        <div class="f f--trap" aria-hidden="true">
+          <label for="f-trampa">Leave blank</label>
+          <input id="f-trampa" name="web_url" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="form-send" type="submit">Send message<span class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <p class="form-legal">We will use your data only to respond. Learn more in our <a href="privacidad.html">privacy policy</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. Preguntas frecuentes ============ -->
+
+
+</main>
+
+<footer class="footer" data-theme="dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__cta">Have a product with a story worth telling?</p>
+      <div class="footer__links">
+        <a class="soc" href="https://youtube.com/playlist?list=PLzLzzfbcCUXp7XXc_8rEUxQbbPR1Gi-3j" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>YouTube</a>
+        
+        <a class="soc" href="mailto:Theavfstudio@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Theavfstudio@gmail.com</a>
+      </div>
+    </div>
+    <p class="footer__word" aria-hidden="true">avfstudios<span class="dot">.</span></p>
+    <div class="footer__bottom">
+      <div class="footer__meta"><span>© <span data-year>2026</span> AVF Studios · Creative Production</span><nav class="footer__legal" aria-label="Legal information"><a href="aviso-legal.html">Legal notice</a><a href="privacidad.html">Privacy</a><a href="cookies.html">Cookies</a></nav></div>
+      <nav aria-label="Footer"><a href="#mejores-videos" data-go="mejores-videos">Featured videos</a><a href="trabajos.html">Work</a><a href="#tarifas" data-go="tarifas">Behind the scenes</a><a href="#contacto" data-go="contacto">Contact</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="wt" aria-hidden="true"></div>
+
+<script src="js/vendor/gsap.min.js?v=202612030130" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=202612030130" defer></script>
+<script src="js/main.js?v=avf-original-intro-25" defer></script>
+</body>
+</html>
