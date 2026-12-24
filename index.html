@@ -26,15 +26,16 @@
   <meta name="twitter:description" content="Music videos, brand commercials, colour grading & VFX. End-to-end 4K cinema production based in Raipur, India.">
   <meta name="twitter:image" content="https://theavfstudios.in/assets/img/avf-og-share.jpg?v=avf-2">
   <link rel="canonical" href="https://theavfstudios.in/">
+  <link rel="stylesheet" href="css/styles.min.css?v=avf-opt-1" fetchpriority="high">
+  <link rel="preload" href="assets/img/avf-hero-headroom.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/img/avf-gold-logo.webp" as="image" fetchpriority="high">
   <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InterTight-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/avf-hero-headroom.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="assets/img/avf-gold-logo.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=avf-original-intro-25">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Kanit:wght@800&display=swap" rel="stylesheet"></noscript>
   <style>
 /* Se inserta dentro de <head> de cada página (construir.py, {{VT_CSS}}):
    el navegador tiene que conocer estas reglas antes de pintar la página nueva. */
@@ -221,7 +222,7 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
 
       <div class="about3d-model">
         <div class="about3d-parallax">
-          <img src="assets/img/avf-3d-cameraman.png" alt="3D filmmaker holding a cinema camera">
+          <img src="assets/img/avf-3d-cameraman.webp" alt="3D filmmaker holding a cinema camera" decoding="async">
         </div>
       </div>
 
@@ -246,32 +247,32 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
     <div class="reel-row">
       <div class="reel-track reel-track--l">
         <a class="reel-card" href="https://youtu.be/sr2Yht9-VEA" target="_blank" rel="noopener noreferrer">
-          <img src="assets/img/red-diamond-teaser.jpg" alt="RED DIAMOND Official Teaser" loading="eager" decoding="async">
+          <img src="assets/img/red-diamond-teaser.jpg" alt="RED DIAMOND Official Teaser" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">Filmmaking · Teaser</span><strong>RED DIAMOND</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
         <a class="reel-card" href="https://youtu.be/RHsgjfvh6_I" target="_blank" rel="noopener noreferrer">
-          <img src="assets/img/red-diamond-RHsgjfvh6_I.jpg" alt="Dantela Film Teaser 2" loading="eager" decoding="async">
+          <img src="assets/img/red-diamond-RHsgjfvh6_I.jpg" alt="Dantela Film Teaser 2" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">Film Teaser · Arihaan Films</span><strong>Dantela</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
         <a class="reel-card" href="https://youtu.be/ReYaBsr0AXs" target="_blank" rel="noopener noreferrer">
-          <img src="assets/img/red-diamond-ReYaBsr0AXs.jpg" alt="Sardi Teri Meri — Essdee" loading="eager" decoding="async">
+          <img src="assets/img/red-diamond-ReYaBsr0AXs.jpg" alt="Sardi Teri Meri — Essdee" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">Punjabi Music Video</span><strong>Sardi Teri Meri</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
         <a class="reel-card" href="https://youtu.be/2zVCJ6DrY6w" target="_blank" rel="noopener noreferrer">
-          <img src="assets/img/red-diamond-2zVCJ6DrY6w.jpg" alt="Feel Good — Essdee" loading="eager" decoding="async">
+          <img src="assets/img/red-diamond-2zVCJ6DrY6w.jpg" alt="Feel Good — Essdee" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">Punjabi Music Video</span><strong>Feel Good</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
         <a class="reel-card" href="https://youtu.be/wPaeBWHm3wc" target="_blank" rel="noopener noreferrer">
-          <img src="assets/img/red-diamond-wPaeBWHm3wc.jpg" alt="Maan Ja Na — Zee Music CG" loading="eager" decoding="async">
+          <img src="assets/img/red-diamond-wPaeBWHm3wc.jpg" alt="Maan Ja Na — Zee Music CG" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">Regional Music Video</span><strong>Maan Ja Na</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
         <a class="reel-card" href="https://youtube.com/playlist?list=PLzLzzfbcCUXp7XXc_8rEUxQbbPR1Gi-3j" target="_blank" rel="noopener noreferrer">
-          <img src="assets/img/avf-hero-headroom.webp" alt="AVF Studios Showreel Playlist" loading="eager" decoding="async">
+          <img src="assets/img/avf-hero-headroom.webp" alt="AVF Studios Showreel Playlist" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">YouTube Playlist</span><strong>AVF Showreel</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
@@ -312,32 +313,32 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
     <div class="reel-row">
       <div class="reel-track reel-track--r">
         <a class="reel-card" href="trabajos.html">
-          <img src="assets/img/avf-service-production.webp" alt="Production and Cinematography" loading="eager" decoding="async">
+          <img src="assets/img/avf-service-production.webp" alt="Production and Cinematography" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">01 · Studio</span><strong>Production &amp; Cinematography</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
         <a class="reel-card" href="trabajos.html">
-          <img src="assets/img/avf-service-grading.webp" alt="Editing and Colour Grading" loading="eager" decoding="async">
+          <img src="assets/img/avf-service-grading.webp" alt="Editing and Colour Grading" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">02 · Post</span><strong>Editing &amp; Colour Grading</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
         <a class="reel-card" href="trabajos.html">
-          <img src="assets/img/avf-service-vfx.webp" alt="VFX and Motion" loading="eager" decoding="async">
+          <img src="assets/img/avf-service-vfx.webp" alt="VFX and Motion" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">03 · Visuals</span><strong>VFX &amp; Motion</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
         <a class="reel-card" href="trabajos.html">
-          <img src="assets/img/avf-service-sound.webp" alt="Sound Design" loading="eager" decoding="async">
+          <img src="assets/img/avf-service-sound.webp" alt="Sound Design" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">04 · Audio</span><strong>Sound Design</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
         <a class="reel-card" href="trabajos.html">
-          <img src="assets/img/filmmaking.webp" alt="Filmmaking and Direction" loading="eager" decoding="async">
+          <img src="assets/img/filmmaking.webp" alt="Filmmaking and Direction" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">05 · Direction</span><strong>Filmmaking</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
         <a class="reel-card" href="trabajos.html">
-          <img src="assets/img/avf-about-wide.webp" alt="AVF Studios Behind the Lens" loading="eager" decoding="async">
+          <img src="assets/img/avf-about-wide.webp" alt="AVF Studios Behind the Lens" loading="lazy" decoding="async">
           <div class="reel-card__ov"><span class="reel-card__tag">06 · Catalogue</span><strong>All Work</strong></div>
           <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
         </a>
@@ -389,17 +390,17 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
   <div class="brand-wall" aria-label="22 client and partner brand logos">
     <div class="brand-row">
       <div class="brand-track brand-track--l">
-        <div class="brand-tile"><img src="assets/img/brands/brand-01.png" alt="Client brand 01" loading="eager" decoding="async"></div>
-        <div class="brand-tile"><img src="assets/img/brands/brand-02.png" alt="Client brand 02" loading="eager" decoding="async"></div>
-        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-03.png" alt="Client brand 03" loading="eager" decoding="async"></div>
-        <div class="brand-tile"><img src="assets/img/brands/brand-04.png" alt="Client brand 04" loading="eager" decoding="async"></div>
-        <div class="brand-tile"><img src="assets/img/brands/brand-05.png" alt="Client brand 05" loading="eager" decoding="async"></div>
-        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-06.png" alt="Client brand 06" loading="eager" decoding="async"></div>
-        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-07.png" alt="Client brand 07" loading="eager" decoding="async"></div>
-        <div class="brand-tile"><img src="assets/img/brands/brand-08.png" alt="Client brand 08" loading="eager" decoding="async"></div>
-        <div class="brand-tile"><img src="assets/img/brands/brand-09.png" alt="Client brand 09" loading="eager" decoding="async"></div>
-        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-10.png" alt="Client brand 10" loading="eager" decoding="async"></div>
-        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-11.png" alt="Client brand 11" loading="eager" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-01.png" alt="Client brand 01" loading="lazy" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-02.png" alt="Client brand 02" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-03.png" alt="Client brand 03" loading="lazy" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-04.png" alt="Client brand 04" loading="lazy" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-05.png" alt="Client brand 05" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-06.png" alt="Client brand 06" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-07.png" alt="Client brand 07" loading="lazy" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-08.png" alt="Client brand 08" loading="lazy" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-09.png" alt="Client brand 09" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-10.png" alt="Client brand 10" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-11.png" alt="Client brand 11" loading="lazy" decoding="async"></div>
         <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-01.png" alt="" loading="lazy" decoding="async"></div>
         <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-02.png" alt="" loading="lazy" decoding="async"></div>
         <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-03.png" alt="" loading="lazy" decoding="async"></div>
@@ -415,17 +416,17 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
     </div>
     <div class="brand-row">
       <div class="brand-track brand-track--r">
-        <div class="brand-tile"><img src="assets/img/brands/brand-12.png" alt="Client brand 12" loading="eager" decoding="async"></div>
-        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-13.png" alt="Client brand 13" loading="eager" decoding="async"></div>
-        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-14.png" alt="Client brand 14" loading="eager" decoding="async"></div>
-        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-15.png" alt="Client brand 15" loading="eager" decoding="async"></div>
-        <div class="brand-tile"><img src="assets/img/brands/brand-16.png" alt="Client brand 16" loading="eager" decoding="async"></div>
-        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-17.png" alt="Client brand 17" loading="eager" decoding="async"></div>
-        <div class="brand-tile"><img src="assets/img/brands/brand-18.png" alt="Client brand 18" loading="eager" decoding="async"></div>
-        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-19.png" alt="Client brand 19" loading="eager" decoding="async"></div>
-        <div class="brand-tile"><img src="assets/img/brands/brand-20.png" alt="Client brand 20" loading="eager" decoding="async"></div>
-        <div class="brand-tile"><img src="assets/img/brands/brand-21.png" alt="Client brand 21" loading="eager" decoding="async"></div>
-        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-22.png" alt="Client brand 22" loading="eager" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-12.png" alt="Client brand 12" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-13.png" alt="Client brand 13" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-14.png" alt="Client brand 14" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-15.png" alt="Client brand 15" loading="lazy" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-16.png" alt="Client brand 16" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-17.png" alt="Client brand 17" loading="lazy" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-18.png" alt="Client brand 18" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-19.png" alt="Client brand 19" loading="lazy" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-20.png" alt="Client brand 20" loading="lazy" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-21.png" alt="Client brand 21" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-22.png" alt="Client brand 22" loading="lazy" decoding="async"></div>
         <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-12.png" alt="" loading="lazy" decoding="async"></div>
         <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-13.png" alt="" loading="lazy" decoding="async"></div>
         <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-14.png" alt="" loading="lazy" decoding="async"></div>
@@ -571,7 +572,7 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
 <section class="contact contact--dark" id="contacto" data-theme="dark" data-name="Contacto">
   <div class="wrap contact__stage contact__stage--minimal">
     <div class="founder3d-model founder3d-model--contact">
-      <img src="assets/img/avf-3d-director.png" alt="Anurag Nirmalkar — AVF Studios" loading="lazy" decoding="async">
+      <img src="assets/img/avf-3d-director.webp" alt="Anurag Nirmalkar — AVF Studios" loading="lazy" decoding="async">
     </div>
     <h2 class="contact__word">Contact<span class="accent">.</span></h2>
     <p class="contact__sub">Anurag Nirmalkar · Founder, AVF Studios</p>
@@ -610,7 +611,7 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
 
 <script src="js/vendor/gsap.min.js?v=202612030130" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js?v=202612030130" defer></script>
-<script src="js/main.js?v=avf-original-intro-25" defer></script>
+<script src="js/main.min.js?v=avf-opt-1" defer></script>
 </body>
 </html>
 

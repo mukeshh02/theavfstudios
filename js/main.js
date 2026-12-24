@@ -2394,19 +2394,25 @@
   /* ------------------------------------------------------------------
      Arranque
      ------------------------------------------------------------------ */
-  // Cinema Preloader dismiss (on fonts+load or 1.2s max) + mobile orientation refresh
+  // Cinema Preloader dismiss (instant hero-ready reveal <= 180ms, no load/font stall) + mobile orientation refresh
   safe(function () {
     var loader = document.getElementById('avf-loader');
     if (loader) {
-      var hideLoader = function () { loader.classList.add('is-done'); };
-      var maxT = setTimeout(hideLoader, 1200);
-      Promise.all([
-        document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
-        new Promise(function (res) {
-          if (document.readyState === 'complete') res();
-          else window.addEventListener('load', res, { once: true });
-        })
-      ]).then(function () { clearTimeout(maxT); setTimeout(hideLoader, 180); });
+      var done = false;
+      var hideLoader = function () {
+        if (done) return;
+        done = true;
+        loader.classList.add('is-done');
+      };
+      var maxT = setTimeout(hideLoader, 180);
+      var heroImg = document.querySelector('.intro__media img');
+      if (!heroImg || heroImg.complete) {
+        clearTimeout(maxT);
+        requestAnimationFrame(hideLoader);
+      } else {
+        heroImg.addEventListener('load', function () { clearTimeout(maxT); hideLoader(); }, { once: true });
+        heroImg.addEventListener('error', function () { clearTimeout(maxT); hideLoader(); }, { once: true });
+      }
     }
     var orientT;
     window.addEventListener('orientationchange', function () {
@@ -2415,21 +2421,32 @@
     });
   });
 
+  var vtArriving = doc.classList.contains('vt-in');
+  try { vtArriving = vtArriving || !!sessionStorage.getItem('vt'); } catch (e) { /* nada */ }
+
   safe(initIntro);
-  safe(initStack);
-  safe(initBrands);
-  safe(initServices);
-  safe(initProcess);
-  safe(initFeesIntro);
-  safe(initFolder);
-  safe(initFeesExit);
-  safe(initForm);
-  safe(initAccordion);
-  safe(initPageEnd);
-  safe(initWorks);
-  safe(initTitles);
-  safe(initRoll);
-  window.__ready = true;
+  function initRest() {
+    safe(initStack);
+    safe(initBrands);
+    safe(initServices);
+    safe(initProcess);
+    safe(initFeesIntro);
+    safe(initFolder);
+    safe(initFeesExit);
+    safe(initForm);
+    safe(initAccordion);
+    safe(initPageEnd);
+    safe(initWorks);
+    safe(initTitles);
+    safe(initRoll);
+    window.__ready = true;
+  }
+
+  if (vtArriving || ptFlag) {
+    initRest();
+  } else {
+    requestAnimationFrame(function () { setTimeout(initRest, 0); });
+  }
   // al volver desde Trabajos: al punto exacto donde estaba la persona (o, si la
   // ventana ha cambiado de tamaño, al principio de su sección)
   var backTarget;
@@ -2446,8 +2463,6 @@
     } catch (e) { /* nada */ }
     return null;
   }
-  var vtArriving = doc.classList.contains('vt-in');
-  try { vtArriving = vtArriving || !!sessionStorage.getItem('vt'); } catch (e) { /* nada */ }
   if (onIndex && (vtArriving || ptFlag)) safe(function () {
     var id0 = (location.hash || '').slice(1), y0 = takeBackY();
     if (y0 !== null) backTarget = y0;
