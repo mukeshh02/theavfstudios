@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -219,45 +219,143 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
   </div>
 </section>
 
-<!-- ============ 2. Mejores vídeos ============ -->
-<section class="best" id="mejores-videos" data-theme="light" data-name="Mejores vídeos">
-  <div class="wrap">
-    <div class="stack" data-stack>
-      <h2 class="best__title"><span class="best__t1">Featured</span> <span class="best__t2">videos</span></h2>
-      <button class="stack__close" type="button" aria-label="Cerrar la galería"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <article class="stack__card" data-i="0" data-youtube-url="https://youtu.be/sr2Yht9-VEA" data-orient="horizontal" tabindex="0" role="button" aria-label="RED DIAMOND Official Teaser">
-<img src="assets/img/red-diamond-teaser.jpg" alt="" loading="eager" decoding="async">
-<span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-<template><div class="meta"><span class="chip chip--magma">Filmmaking</span><span class="chip">Official Teaser</span></div><h3>RED DIAMOND</h3><p class="desc">Official Teaser on YouTube.</p></template>
-</article>
-<article class="stack__card" data-i="1" data-youtube-url="https://youtu.be/RHsgjfvh6_I" data-orient="horizontal" tabindex="0" role="button" aria-label="RED DIAMOND Video 2">
-<img src="assets/img/red-diamond-RHsgjfvh6_I.jpg" alt="" loading="eager" decoding="async">
-<span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-<template><div class="meta"><span class="chip chip--magma">Filmmaking</span><span class="chip">Video 2</span></div><h3>RED DIAMOND</h3><p class="desc">Video 2 on YouTube.</p></template>
-</article>
-<article class="stack__card" data-i="2" data-youtube-url="https://youtu.be/ReYaBsr0AXs" data-orient="horizontal" tabindex="0" role="button" aria-label="RED DIAMOND Video 3">
-<img src="assets/img/red-diamond-ReYaBsr0AXs.jpg" alt="" loading="eager" decoding="async">
-<span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-<template><div class="meta"><span class="chip chip--magma">Filmmaking</span><span class="chip">Video 3</span></div><h3>RED DIAMOND</h3><p class="desc">Video 3 on YouTube.</p></template>
-</article>
-<article class="stack__card" data-i="3" data-youtube-url="https://youtu.be/2zVCJ6DrY6w" data-orient="horizontal" tabindex="0" role="button" aria-label="RED DIAMOND Video 4">
-<img src="assets/img/red-diamond-2zVCJ6DrY6w.jpg" alt="" loading="eager" decoding="async">
-<span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-<template><div class="meta"><span class="chip chip--magma">Filmmaking</span><span class="chip">Video 4</span></div><h3>RED DIAMOND</h3><p class="desc">Video 4 on YouTube.</p></template>
-</article>
-<article class="stack__card" data-i="4" data-youtube-url="https://youtu.be/wPaeBWHm3wc" data-orient="horizontal" tabindex="0" role="button" aria-label="RED DIAMOND Video 5">
-<img src="assets/img/red-diamond-wPaeBWHm3wc.jpg" alt="" loading="eager" decoding="async">
-<span class="stack__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-<template><div class="meta"><span class="chip chip--magma">Filmmaking</span><span class="chip">Video 5</span></div><h3>RED DIAMOND</h3><p class="desc">Video 5 on YouTube.</p></template>
-</article>
+<!-- ============ 2. Mejores vídeos (Dual-Row Cinema Reel) ============ -->
+<section class="best best--cinema" id="mejores-videos" data-theme="dark" data-name="Mejores vídeos">
+  <div class="wrap best__head">
+    <h2 class="best__title"><span class="best__t1">Featured</span> <span class="best__t2">videos</span></h2>
+    <a class="pill reel__all" href="trabajos.html">View all work <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="reel-showcase">
+    <div class="reel-row">
+      <div class="reel-track reel-track--l">
+        <a class="reel-card" href="https://youtu.be/sr2Yht9-VEA" target="_blank" rel="noopener noreferrer">
+          <img src="assets/img/red-diamond-teaser.jpg" alt="RED DIAMOND Official Teaser" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">Filmmaking · Teaser</span><strong>RED DIAMOND</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="https://youtu.be/RHsgjfvh6_I" target="_blank" rel="noopener noreferrer">
+          <img src="assets/img/red-diamond-RHsgjfvh6_I.jpg" alt="RED DIAMOND Video 2" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">Filmmaking · Chapter 02</span><strong>RED DIAMOND</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="https://youtu.be/ReYaBsr0AXs" target="_blank" rel="noopener noreferrer">
+          <img src="assets/img/red-diamond-ReYaBsr0AXs.jpg" alt="RED DIAMOND Video 3" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">Filmmaking · Chapter 03</span><strong>RED DIAMOND</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="https://youtu.be/2zVCJ6DrY6w" target="_blank" rel="noopener noreferrer">
+          <img src="assets/img/red-diamond-2zVCJ6DrY6w.jpg" alt="RED DIAMOND Video 4" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">Filmmaking · Chapter 04</span><strong>RED DIAMOND</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="https://youtu.be/wPaeBWHm3wc" target="_blank" rel="noopener noreferrer">
+          <img src="assets/img/red-diamond-wPaeBWHm3wc.jpg" alt="RED DIAMOND Video 5" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">Filmmaking · Chapter 05</span><strong>RED DIAMOND</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="https://youtube.com/playlist?list=PLzLzzfbcCUXp7XXc_8rEUxQbbPR1Gi-3j" target="_blank" rel="noopener noreferrer">
+          <img src="assets/img/avf-hero-headroom.webp" alt="AVF Studios Showreel Playlist" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">YouTube Playlist</span><strong>AVF Showreel</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <!-- Duplicate set for seamless infinite loop -->
+        <a class="reel-card" href="https://youtu.be/sr2Yht9-VEA" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/red-diamond-teaser.jpg" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">Filmmaking · Teaser</span><strong>RED DIAMOND</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="https://youtu.be/RHsgjfvh6_I" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/red-diamond-RHsgjfvh6_I.jpg" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">Filmmaking · Chapter 02</span><strong>RED DIAMOND</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="https://youtu.be/ReYaBsr0AXs" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/red-diamond-ReYaBsr0AXs.jpg" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">Filmmaking · Chapter 03</span><strong>RED DIAMOND</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="https://youtu.be/2zVCJ6DrY6w" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/red-diamond-2zVCJ6DrY6w.jpg" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">Filmmaking · Chapter 04</span><strong>RED DIAMOND</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="https://youtu.be/wPaeBWHm3wc" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/red-diamond-wPaeBWHm3wc.jpg" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">Filmmaking · Chapter 05</span><strong>RED DIAMOND</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="https://youtube.com/playlist?list=PLzLzzfbcCUXp7XXc_8rEUxQbbPR1Gi-3j" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/avf-hero-headroom.webp" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">YouTube Playlist</span><strong>AVF Showreel</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+      </div>
+    </div>
 
-      
-      
-      
-      
-      
-      <div class="stack__info" aria-live="polite"></div>
-      <p class="stack__hint">Click to view</p>
+    <div class="reel-row">
+      <div class="reel-track reel-track--r">
+        <a class="reel-card" href="trabajos.html">
+          <img src="assets/img/avf-service-production.webp" alt="Production and Cinematography" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">01 · Studio</span><strong>Production &amp; Cinematography</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="trabajos.html">
+          <img src="assets/img/avf-service-grading.webp" alt="Editing and Colour Grading" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">02 · Post</span><strong>Editing &amp; Colour Grading</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="trabajos.html">
+          <img src="assets/img/avf-service-vfx.webp" alt="VFX and Motion" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">03 · Visuals</span><strong>VFX &amp; Motion</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="trabajos.html">
+          <img src="assets/img/avf-service-sound.webp" alt="Sound Design" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">04 · Audio</span><strong>Sound Design</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="trabajos.html">
+          <img src="assets/img/filmmaking.webp" alt="Filmmaking and Direction" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">05 · Direction</span><strong>Filmmaking</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="trabajos.html">
+          <img src="assets/img/avf-about-wide.webp" alt="AVF Studios Behind the Lens" loading="eager" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">06 · Catalogue</span><strong>All Work</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <!-- Duplicate set for seamless infinite loop -->
+        <a class="reel-card" href="trabajos.html" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/avf-service-production.webp" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">01 · Studio</span><strong>Production &amp; Cinematography</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="trabajos.html" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/avf-service-grading.webp" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">02 · Post</span><strong>Editing &amp; Colour Grading</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="trabajos.html" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/avf-service-vfx.webp" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">03 · Visuals</span><strong>VFX &amp; Motion</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="trabajos.html" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/avf-service-sound.webp" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">04 · Audio</span><strong>Sound Design</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="trabajos.html" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/filmmaking.webp" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">05 · Direction</span><strong>Filmmaking</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+        <a class="reel-card" href="trabajos.html" aria-hidden="true" tabindex="-1">
+          <img src="assets/img/avf-about-wide.webp" alt="" loading="lazy" decoding="async">
+          <div class="reel-card__ov"><span class="reel-card__tag">06 · Catalogue</span><strong>All Work</strong></div>
+          <span class="reel-card__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -267,27 +365,65 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
      Las cifras vienen de la web actual (sección «Mis resultados en redes»).
      Para cambiar una cifra: data-to (número), data-dec (decimales) y el texto que
      se ve sin animación. --h es la altura relativa de cada logo. -->
-<section class="brands" id="marcas" data-theme="light" data-name="Resultados">
-  <div class="ring" aria-label="Marcas con las que he trabajado: DJI, ZZEN Labs, CUPRA, Volkswagen, Revolut, Repsol, eToro, MyPlesh, Wallapop, RYSES" role="img">
-    <div class="ring__tilt">
-      <div class="ring__spin">
-        <span class="ring__it" style="--h:32"><img src="assets/img/marcas/dji.svg" alt="" draggable="false"></span>
-        <span class="ring__it" style="--h:27"><img src="assets/img/marcas/zzen-labs.svg" alt="" draggable="false"></span>
-        <span class="ring__it" style="--h:15"><img src="assets/img/marcas/cupra.svg" alt="" draggable="false"></span>
-        <span class="ring__it" style="--h:40"><img src="assets/img/marcas/volkswagen.svg" alt="" draggable="false"></span>
-        <span class="ring__it" style="--h:24"><img src="assets/img/marcas/revolut.svg" alt="" draggable="false"></span>
-        <span class="ring__it" data-tone="gris" style="--h:32"><img src="assets/img/marcas/repsol.svg" alt="" draggable="false"></span>
-        <span class="ring__it" style="--h:30"><img src="assets/img/marcas/etoro.svg" alt="" draggable="false"></span>
-        <span class="ring__it" style="--h:28"><img src="assets/img/marcas/myplesh.svg" alt="" draggable="false"></span>
-        <span class="ring__it" style="--h:30"><img src="assets/img/marcas/wallapop.svg" alt="" draggable="false"></span>
-        <span class="ring__it" style="--h:26"><img src="assets/img/marcas/ryses.svg" alt="" draggable="false"></span>
+<section class="brands brands--marquee" id="marcas" data-theme="dark" data-name="Resultados">
+  <div class="wrap qa__head">
+    <h2 class="label">Brands we've worked with</h2>
+  </div>
+  <div class="brand-wall" aria-label="22 client and partner brand logos">
+    <div class="brand-row">
+      <div class="brand-track brand-track--l">
+        <div class="brand-tile"><img src="assets/img/brands/brand-01.png" alt="Client brand 01" loading="eager" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-02.png" alt="Client brand 02" loading="eager" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-03.png" alt="Client brand 03" loading="eager" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-04.png" alt="Client brand 04" loading="eager" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-05.png" alt="Client brand 05" loading="eager" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-06.png" alt="Client brand 06" loading="eager" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-07.png" alt="Client brand 07" loading="eager" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-08.png" alt="Client brand 08" loading="eager" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-09.png" alt="Client brand 09" loading="eager" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-10.png" alt="Client brand 10" loading="eager" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-11.png" alt="Client brand 11" loading="eager" decoding="async"></div>
+        <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-01.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-02.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-03.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-04.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-05.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-06.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-07.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-08.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-09.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-10.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-11.png" alt="" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+    <div class="brand-row">
+      <div class="brand-track brand-track--r">
+        <div class="brand-tile"><img src="assets/img/brands/brand-12.png" alt="Client brand 12" loading="eager" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-13.png" alt="Client brand 13" loading="eager" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-14.png" alt="Client brand 14" loading="eager" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-15.png" alt="Client brand 15" loading="eager" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-16.png" alt="Client brand 16" loading="eager" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-17.png" alt="Client brand 17" loading="eager" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-18.png" alt="Client brand 18" loading="eager" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-19.png" alt="Client brand 19" loading="eager" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-20.png" alt="Client brand 20" loading="eager" decoding="async"></div>
+        <div class="brand-tile"><img src="assets/img/brands/brand-21.png" alt="Client brand 21" loading="eager" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl"><img src="assets/img/brands/brand-22.png" alt="Client brand 22" loading="eager" decoding="async"></div>
+        <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-12.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-13.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-14.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-15.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-16.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-17.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-18.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-19.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-20.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile" aria-hidden="true"><img src="assets/img/brands/brand-21.png" alt="" loading="lazy" decoding="async"></div>
+        <div class="brand-tile brand-tile--pearl" aria-hidden="true"><img src="assets/img/brands/brand-22.png" alt="" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </div>
   <div class="wrap">
-    <div class="qa__head">
-      <h2 class="label">Brands and results</h2>
-    </div>
     <div class="stats">
       <div class="stat"><span class="stat__n">01</span><p class="stat__v"><span class="stat__num" data-to="6.6" data-dec="1">6,6</span>&nbsp;M</p><p class="stat__t">YouTube views in 28 days</p></div>
       <div class="stat"><span class="stat__n">02</span><p class="stat__v">+<span class="stat__num" data-to="132000">132.000</span></p><p class="stat__t">Instagram interactions in 90 days</p></div>
@@ -374,7 +510,7 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
 <!-- ============ 5. Tarifas ============ -->
 <section class="bts-section" id="tarifas" data-theme="light" data-name="Behind the scenes">
   <div class="bts-section__inner">
-    <div class="bts-section__visual"><img src="assets/img/avf-service-production.webp" alt="Illustrative cinematic film set" loading="lazy"><span>AVF / ON SET</span></div>
+    <div class="bts-section__visual"><img src="assets/img/avf-service-production.webp" alt="Illustrative cinematic film set" loading="lazy" decoding="async"><span>AVF / ON SET</span></div>
     <div class="bts-section__copy"><p class="bts-section__eyebrow">AVF Studios</p><h2>Behind the scenes</h2><p>Explore the craft, crews and moments behind our productions.</p><a class="soc" href="trabajos.html">Explore our work →</a><p class="bts-section__note">BTS films coming soon.</p></div>
   </div>
 </section>
@@ -462,3 +598,6 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
 <script src="js/main.js?v=avf-original-intro-25" defer></script>
 </body>
 </html>
+
+
+

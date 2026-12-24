@@ -27,10 +27,6 @@
   // el iPhone lo pinta mal (líneas rosas, recuadros, cortes).
   if (hasGsap && mob) {
     ScrollTrigger.config({ ignoreMobileResize: true });
-    // 03/12 (3): el desplazamiento lo lleva la propia web (no el hilo aparte del
-    // navegador), así las secciones fijadas no se adelantan ni se quedan atrás y la
-    // barra del navegador no aparece y desaparece a cada gesto
-    ScrollTrigger.normalizeScroll(true);
     gsap.registerPlugin({ name: 'filter', init: function () {}, render: function () {} });
   }
   // avisos de cambio de tamaño que en móvil solo cuentan si cambia el ancho
@@ -139,8 +135,8 @@
       if (opt.lift) base -= vh * opt.lift * Math.max(0, 1 - p / 0.6);
       if (opt.invert) { base -= amp; amp = -amp; }
       var sig = Math.max(W, H * 0.9) * ((opt.soft ? 0.085 : 0.12) + 0.45 * p);                                  // la colina se ensancha
-      var g = vh * (0.2 - 0.07 * p);                                   // grosor del borde magma
-      var glow = (p < 0.7 ? 1 : Math.max(0, 1 - (p - 0.7) / 0.25)) * (opt.soft ? 0.9 : 1);
+      var g = vh * (0.04 + 0.14 * Math.min(p / 0.22, 1) - 0.06 * p);  // subtle edge at rest, blooms on scroll
+      var glow = (p < 0.7 ? (0.35 + 0.65 * Math.min(p / 0.2, 1)) : Math.max(0, 1 - (p - 0.7) / 0.25)) * (opt.soft ? 0.9 : 1);
       var step = Math.max(1, Math.round(W / 90));
       function path(off) {
         ctx.beginPath();
@@ -355,24 +351,26 @@
     var wordRight = $('.about3d-word--right', intro);
     var bioEl = $('.about3d-bio', intro);
     var actionsEl = $('.about3d-actions', intro);
-    var glows = $('.about3d-glow', intro);
-    var stackEl = $('[data-stack]');
+    var glows = $$('.about3d-glow', intro);
+    var stackEl = $('.reel-showcase') || $('[data-stack]');
 
-    // Mousemove 3D parallax on inner wrapper
+    // Mousemove 3D parallax on inner wrapper (only active while About is live)
     if (parallax && window.matchMedia('(hover: hover)').matches) {
       var tx = 0, ty = 0, cx = 0, cy = 0;
       window.addEventListener('mousemove', function (e) {
+        if (!about.classList.contains('is-live')) return;
         var nx = (e.clientX / window.innerWidth - 0.5) * 2;
         var ny = (e.clientY / window.innerHeight - 0.5) * 2;
         tx = nx * 16; ty = ny * 10;
       }, { passive: true });
       gsap.ticker.add(function () {
+        if (!about.classList.contains('is-live')) return;
         cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
         parallax.style.transform = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0)';
       });
     }
 
-    var bestTitle = $('.best__title span');
+    var bestTitle = $$('.best__title span');
     var titleTl = gsap.timeline({ paused: true });
     var bestSettle = bestTitle.length ? settleTl($('.best__title'), bestTitle) : null;
     if (bestSettle) titleTl.add(bestSettle.paused(false), 0);
@@ -387,7 +385,7 @@
     function setOpen(on) {
       if (on === onC) return;
       onC = on;
-      intro.setAttribute('data-theme', on ? 'light' : 'dark');
+      intro.setAttribute('data-theme', 'dark');
       intro.classList.toggle('is-done', on);
     }
     function syncTitle(on) {
@@ -436,7 +434,7 @@
     }
 
     var vs = { p: 0 };
-    var drawVeil0 = veilPainter(veil, mob ? { fill: '#0a0a0f', soft: true, lift: 0.07 } : { fill: '#0a0a0f' });
+    var drawVeil0 = veilPainter(veil, mob ? { fill: '#0a0a0f', soft: true } : { fill: '#0a0a0f' });
     var drawVeil = drawVeil0;
     drawVeil(0);
     onResizeW(function () { drawVeil(vs.p); });
@@ -453,7 +451,7 @@
         end: function () { return '+=' + Math.round(window.innerHeight * 3.0); },
         pin: stage,
         refreshPriority: 10,
-        scrub: 0.65,
+        scrub: mob ? 0.45 : 0.65,
         invalidateOnRefresh: true,
         anticipatePin: 1,
         onToggle: function (self) { holdBest(self.isActive); },
@@ -473,7 +471,7 @@
     tl.eventCallback('onUpdate', function () {
       if (!introInstant) {
         var tt = tl.time();
-        if (tt >= tl.labels.best - 0.08) syncTitle(true);
+        if (tt >= tl.labels.split + 0.1) syncTitle(true);
         else if (tt < tl.labels.about && onD) { onD = false; titleTl.pause().progress(0); }
       }
     });
@@ -492,15 +490,17 @@
       .addLabel('about', 1.6)
       .to({}, { duration: 0.45 }, 1.6)
       .addLabel('split', 2.05)
-      .set(stage, { backgroundColor: 'rgba(245,244,241,0)' }, 'split')
+      .set(stage, { backgroundColor: 'rgba(10,10,15,0)' }, 'split')
       .to(glows, { scale: 0, duration: 0.35, ease: 'sine.in' }, 'split')
       .to(wordTop, { y: function () { return -window.innerHeight * 0.55; }, duration: 0.75, ease: 'sine.inOut' }, 'split')
       .to(model, { y: function () { return window.innerHeight * 1.1; }, duration: 0.85, ease: 'sine.inOut' }, 'split')
-      .to([wordLeft, bioEl], { x: function () { return -window.innerWidth * 0.65; }, duration: 0.85, ease: 'sine.inOut' }, 'split')
-      .to([wordRight, actionsEl], { x: function () { return window.innerWidth * 0.65; }, duration: 0.85, ease: 'sine.inOut' }, 'split')
+      .to([wordLeft, bioEl], { x: function () { return -window.innerWidth * 1.15; }, duration: 0.85, ease: 'sine.inOut' }, 'split')
+      .to([wordRight, actionsEl], { x: function () { return window.innerWidth * 1.15; }, duration: 0.85, ease: 'sine.inOut' }, 'split')
       .fromTo(halfL, { xPercent: 0, rotationY: 0, z: 0, transformOrigin: '0% 50%', transformPerspective: 2000 }, { xPercent: -100, rotationY: 6, z: -60, duration: 1.0, ease: 'sine.inOut' }, 'split')
       .fromTo(halfR, { xPercent: 0, rotationY: 0, z: 0, transformOrigin: '100% 50%', transformPerspective: 2000 }, { xPercent: 100, rotationY: -6, z: -60, duration: 1.0, ease: 'sine.inOut' }, 'split');
-    if (stackEl) tl.fromTo(stackEl, { scale: 0.88 }, { scale: 1, duration: 1.0, ease: 'sine.out' }, 'split');
+    var bestHead = $('.best__head');
+    if (bestHead) tl.fromTo(bestHead, { y: 44 }, { y: 0, duration: 0.9, ease: 'power3.out' }, 'split');
+    if (stackEl) tl.fromTo(stackEl, { scale: 0.88, y: 36 }, { scale: 1, y: 0, duration: 1.0, ease: 'sine.out' }, 'split');
     tl.addLabel('best', tl.labels.split + 1.0).to({}, { duration: 0.6 }, 'best');
 
     var st = tl.scrollTrigger;
@@ -871,7 +871,7 @@
       scrollTrigger: {
         trigger: section, start: 'top top', pin: stage,
         end: function () { return '+=' + Math.round(distance() * (cards.length + 0.8)); },
-        scrub: 0.65, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 8
+        scrub: mob ? 0.45 : 0.65, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 8
       },
       defaults: { ease: 'none' }
     });
@@ -2131,6 +2131,8 @@
       cv.width = Math.round((sumW + gap * logos.length) * scale); cv.height = Math.round(H * scale);
       var c = cv.getContext('2d');
       var x = gap / 2;
+      var darkBrands = sec.getAttribute('data-theme') === 'dark';
+      var logoFill = darkBrands ? '#F5F4F1' : '#000';
       logos.forEach(function (l) {
         // cada logo en su lienzo: negro plano, o en grises si tiene partes
         // internas que se perderían en negro (data-tone="gris")
@@ -2139,7 +2141,7 @@
         var tc = t.getContext('2d');
         try {
           tc.drawImage(l.img, 0, 0, lw, lh);
-          if (l.gris) {
+          if (l.gris && !darkBrands) {
             var d = tc.getImageData(0, 0, lw, lh), px = d.data;
             for (var i = 0; i < px.length; i += 4) {
               var lum = (0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]) / 255;
@@ -2148,10 +2150,10 @@
             }
             tc.putImageData(d, 0, 0);
           } else {
-            tc.globalCompositeOperation = 'source-in'; tc.fillStyle = '#000'; tc.fillRect(0, 0, lw, lh);
+            tc.globalCompositeOperation = 'source-in'; tc.fillStyle = logoFill; tc.fillRect(0, 0, lw, lh);
           }
         } catch (e) {
-          try { tc.globalCompositeOperation = 'source-in'; tc.fillStyle = '#000'; tc.fillRect(0, 0, lw, lh); } catch (e2) { /* nada */ }
+          try { tc.globalCompositeOperation = 'source-in'; tc.fillStyle = logoFill; tc.fillRect(0, 0, lw, lh); } catch (e2) { /* nada */ }
         }
         c.drawImage(t, Math.round(x * scale), Math.round((H - l.h) / 2 * scale));
         x += l.w + gap;
