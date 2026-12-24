@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Work — AVF Studios</title>
-  <meta name="description" content="Vídeos de marcas de Ángel Luis (@angelluis.creator), ordenados por sector: UGC y filmmaking.">
-  <meta name="theme-color" content="#F5F4F1">
+  <meta name="description" content="AVF Studios portfolio — Punjabi, Hindi, Rap, Regional Films, and Commercial Productions.">
+  <meta name="theme-color" content="#0a0a0f">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/img/icono-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta property="og:title" content="Trabajos — Ángel Luis">
-  <meta property="og:description" content="Vídeos de marcas, ordenados por sector.">
+  <meta property="og:title" content="Work — AVF Studios">
+  <meta property="og:description" content="AVF Studios selected productions.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://theavfstudios.com/trabajos.html">
   <meta property="og:image" content="https://theavfstudios.com/assets/img/avf-hero-headroom.webp">
@@ -18,17 +18,10 @@
   <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InterTight-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=avf-red-diamond-4">
+  <link rel="stylesheet" href="css/styles.css?v=avf-work-dark-3">
   <style>
-/* Se inserta dentro de <head> de cada página (construir.py, {{VT_CSS}}):
-   el navegador tiene que conocer estas reglas antes de pintar la página nueva. */
-/* Cambio de página portafolio <-> Trabajos (View Transitions; 30/11, segunda versión).
-   Tres tiempos seguidos, 1,7 s en total, cada uno con la curva cubic-bezier(.83,0,.17,1):
-   1) la página actual se encoge a 0,86; 2) sale hacia arriba mientras la nueva
-   entra desde abajo, también a 0,86; 3) la nueva crece hasta llenar la pantalla.
-   Debajo, el negro de la web. Al volver, el mismo movimiento hacia abajo. */
 @view-transition { navigation: auto; }
-::view-transition { background: var(--ink); }
+::view-transition { background: #0a0a0f; }
 html:active-view-transition-type(shift, shift-back)::view-transition-old(root),
 html:active-view-transition-type(shift, shift-back)::view-transition-new(root) {
   animation-duration: 1.7s; animation-timing-function: linear; animation-fill-mode: both; mix-blend-mode: normal;
@@ -58,30 +51,178 @@ html:active-view-transition-type(shift-back)::view-transition-new(root) { animat
   68% { transform: translateY(0) scale(.86); animation-timing-function: cubic-bezier(.83,0,.17,1); }
   100% { transform: translateY(0) scale(1); }
 }
-/* mientras main.js coloca la página al volver de Trabajos (ver la cabecera de index) */
-html.vt-hold body { background: var(--vt-bg, #F5F4F1) !important; }
+html.vt-hold body { background: #0a0a0f !important; }
 html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibility: hidden !important; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Force full smooth vertical scroll on Work page */
+html,
+body[data-page="trabajos"] {
+  background: #0a0a0f !important;
+  color: #f5f4f1;
+  overflow-y: visible !important;
+  overflow-x: clip !important;
+  height: auto !important;
+  min-height: 100svh;
+}
+.avf-work {
+  min-height: 100svh;
+  height: auto !important;
+  background: #0a0a0f;
+  color: #f5f4f1;
+  padding: clamp(24px, 4vh, 42px) 0 clamp(64px, 10vh, 110px);
+}
+.avf-work__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(22px, 3.5vh, 36px);
+}
+.avf-work__top .cta-btn.wk__back {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 40px !important;
+  line-height: 1 !important;
+  padding: 0 16px 0 5px !important;
+}
+.avf-work__top .cta-btn.wk__back .roll {
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1 !important;
+}
+.avf-work__top .cta-btn.wk__back .roll__c {
+  vertical-align: middle !important;
+}
+
+/* Top Filter Pills */
+.avf-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(22px, 3.5vh, 34px);
+}
+.avf-filter {
+  height: 38px; padding: 0 18px; border-radius: 999px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: rgba(245, 244, 241, .78);
+  font: 500 13px/1 var(--font);
+  cursor: pointer;
+  transition: background .25s, border-color .25s, color .25s;
+}
+.avf-filter:hover { border-color: rgba(234, 76, 57, .65); color: #fff; }
+.avf-filter.is-active { background: var(--magma); border-color: var(--magma); color: #fff; }
+
+/* Clean Video Grid */
+.avf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+}
+.avf-vcard {
+  display: flex;
+  flex-direction: column;
+  background: #121216;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), border-color .3s;
+}
+.avf-vcard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(234, 76, 57, .72);
+}
+.avf-vcard__pic {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  background: #0a0a0f;
+  overflow: hidden;
+}
+.avf-vcard__pic img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.avf-vcard:hover .avf-vcard__pic img { transform: scale(1.05); }
+.avf-vcard__play {
+  position: absolute; right: 10px; bottom: 10px;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(10, 10, 15, .82); color: #fff;
+  border: 1px solid rgba(255, 255, 255, .2);
+  transition: background .25s, transform .25s;
+}
+.avf-vcard:hover .avf-vcard__play {
+  background: var(--magma); border-color: var(--magma); transform: scale(1.08);
+}
+.avf-vcard__play svg { width: 13px; height: 13px; margin-left: 2px; }
+.avf-vcard__title {
+  margin: 0; padding: 12px 14px 14px;
+  font: 500 14.5px/1.3 var(--title); letter-spacing: -.015em; color: #f5f4f1;
+}
+.avf-vcard[hidden] { display: none; }
+
+/* Cinema Lightbox Modal */
+.avf-modal {
+  position: fixed; inset: 0; z-index: 400;
+  background: rgba(6, 6, 9, .88);
+  backdrop-filter: blur(12px);
+  display: grid; place-items: center;
+  padding: clamp(16px, 4vw, 40px);
+}
+.avf-modal[hidden] { display: none; }
+.avf-modal__box {
+  width: min(100%, 960px);
+  background: #121216;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 20px;
+  padding: clamp(12px, 2vw, 20px);
+}
+.avf-modal__frame {
+  position: relative; aspect-ratio: 16 / 9; width: 100%;
+  border-radius: 12px; overflow: hidden; background: #000;
+}
+.avf-modal__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.avf-modal__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 4px 2px;
+}
+.avf-modal__bar h2 {
+  margin: 0; font: 600 clamp(16px, 1.8vw, 22px)/1.25 var(--title); color: #f5f4f1;
+}
+.avf-modal__actions { display: flex; align-items: center; gap: 8px; }
+.avf-icon-btn {
+  width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .16);
+  color: #f5f4f1; cursor: pointer;
+  transition: background .25s, border-color .25s;
+}
+.avf-icon-btn:hover { background: var(--magma); border-color: var(--magma); color: #fff; }
+.avf-icon-btn svg { width: 17px; height: 17px; }
+
+@media (max-width: 960px) { .avf-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) {
+  .avf-grid { grid-template-columns: 1fr; }
+  .avf-filter { height: 34px; padding: 0 13px; font-size: 12px; }
 }
   </style>
   <script>
     (function (d) {
       d.classList.add('js');
-      // 02/12: móvil (menos de 900 px de ancho al cargar): ajustes propios con html.mob
-      // --vh0: alto de pantalla al cargar; no cambia cuando la barra del navegador se esconde
       if (window.innerWidth < 900) { d.classList.add('mob'); d.style.setProperty('--vh0', window.innerHeight + 'px'); }
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         d.classList.add('has-motion');
-        // si se llega desde la transición entre páginas, la cortina tapa desde el primer momento
-        try { if (sessionStorage.getItem('pt')) d.classList.add('pt-on'); } catch (e) { /* sin almacenamiento */ }
-        // al llegar con la transición entre páginas, el navegador no pinta la página
-        // nueva hasta que main.js la ha colocado (sección de vuelta, ficha, etc.):
-        // así la transición enseña la página ya en su sitio y no salta después
-        try { if (sessionStorage.getItem('vt')) { var lx = document.createElement('link'); lx.rel = 'expect'; lx.href = '#vt-listo'; lx.setAttribute('blocking', 'render'); document.head.appendChild(lx); } } catch (e) { /* nada */ }
-        // transición «shift» (cambio de página con View Transitions): solo cuando
-        // la ha pedido la web (ir a Trabajos o volver); el resto, sin animación
-        // también con las flechas atrás/adelante del navegador entre las dos páginas
+        try { if (sessionStorage.getItem('pt')) d.classList.add('pt-on'); } catch (e) {}
+        try { if (sessionStorage.getItem('vt')) { var lx = document.createElement('link'); lx.rel = 'expect'; lx.href = '#vt-listo'; lx.setAttribute('blocking', 'render'); document.head.appendChild(lx); } } catch (e) {}
         function vtNav(from, to, type) {
           if (type !== 'traverse' || !from || !to) return null;
           var a = /trabajos\.html/.test(from), z = /trabajos\.html/.test(to);
@@ -91,212 +232,188 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
           if (!ev.viewTransition) return;
           var t = null;
           try { t = sessionStorage.getItem('vt'); sessionStorage.removeItem('vt'); } catch (e) { t = null; }
-          try { var ac = window.navigation && navigation.activation; if (!t && ac) t = vtNav(ac.from && ac.from.url, location.href, ac.navigationType); } catch (e) { /* nada */ }
+          try { var ac = window.navigation && navigation.activation; if (!t && ac) t = vtNav(ac.from && ac.from.url, location.href, ac.navigationType); } catch (e) {}
           if (t) { ev.viewTransition.types.add(t); d.classList.add('vt-in'); } else ev.viewTransition.skipTransition();
+          ev.viewTransition.finished.finally(function () { d.classList.remove('vt-in'); });
         });
         window.addEventListener('pageswap', function (ev) {
           if (!ev.viewTransition) return;
           var t = null;
-          try { t = sessionStorage.getItem('vt'); } catch (e) { t = null; }
-          try { if (!t && ev.activation) t = vtNav(location.href, ev.activation.entry && ev.activation.entry.url, ev.activation.navigationType); } catch (e) { /* nada */ }
+          try { t = sessionStorage.getItem('vt-out'); sessionStorage.removeItem('vt-out'); } catch (e) { t = null; }
+          if (!t && ev.activation && ev.activation.entry) t = vtNav(location.href, ev.activation.entry.url, ev.activation.navigationType);
           if (t) ev.viewTransition.types.add(t); else ev.viewTransition.skipTransition();
         });
-        // Red de seguridad: si las animaciones no llegan a funcionar, se muestra todo
-        // sin animar. Solo salta si los scripts fallan (DOMContentLoaded llega después de
-        // ejecutarlos) o si a los 15 s aún no han llegado; antes saltaba a los 4 s y, con
-        // conexión lenta, dejaba la web a medias (30/11). window.__sinAnim avisa a main.js.
-        var sinAnim = function () { if (!window.gsap || !window.__ready) { window.__sinAnim = true; d.classList.remove('has-motion', 'pt-on'); } };
-        document.addEventListener('DOMContentLoaded', function () { setTimeout(sinAnim, 0); });
-        setTimeout(sinAnim, 15000);
       }
+      setTimeout(function () { if (!window.__ready) { window.__sinAnim = true; d.classList.remove('has-motion', 'pt-on'); } }, 2000);
     })(document.documentElement);
   </script>
 </head>
 <body data-page="trabajos">
 <div class="pt" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
+
 <main id="main">
-  <section class="wk" data-theme="light" data-name="Trabajos">
-    <div class="wrap wk__grid" data-tabs>
-      <div class="wk__top">
-        <h1 class="label wk__title">Work</h1>
-        <a class="cta-btn cta-btn--back wk__back" href="index.html#mejores-videos" data-back><span class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>Back to portfolio</a>
+  <section class="avf-work" data-theme="dark" data-name="Trabajos">
+    <div class="wrap">
+      <div class="avf-work__top">
+        <span class="label">Work</span>
+        <a class="cta-btn cta-btn--back wk__back" href="index.html#servicios" data-back>
+          <span class="cta-btn__ic" aria-hidden="true">
+            <svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          </span>
+          Back to portfolio
+        </a>
       </div>
-      <div class="wk__stage-box"><div class="wk__stage" data-stage></div></div>
-      <div class="wk__side">
-        <div class="wk__info" data-info aria-live="polite"></div>
-        <div class="wk__sector">
-          <button class="wk__arrow" type="button" data-prev aria-label="Sector anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <div class="wk__pick">
-            <button class="wk__current" type="button" data-sector-btn aria-haspopup="listbox" aria-expanded="false"><span class="wk__current-in"><span data-sector-name>All</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
-            <ul class="wk__menu" data-sector-menu role="listbox" aria-label="Sectores" hidden>
-              <li><button type="button" role="option" data-cat="*" data-n="22">All <sup>22</sup></button></li>
-              <li><button type="button" role="option" data-cat="UGC" data-n="6">UGC <sup>6</sup></button></li>
-              <li><button type="button" role="option" data-cat="Filmmaking" data-n="16">Filmmaking <sup>16</sup></button></li>
-              <li><button type="button" role="option" data-cat="Tecnología" data-n="4">Technology <sup>4</sup></button></li>
-              <li><button type="button" role="option" data-cat="Viajes" data-n="2">Travel <sup>2</sup></button></li>
-              <li><button type="button" role="option" data-cat="Automoción" data-n="8">Automotive <sup>8</sup></button></li>
-              <li><button type="button" role="option" data-cat="Finanzas" data-n="2">Finance <sup>2</sup></button></li>
-            </ul>
-          </div>
-          <button class="wk__arrow" type="button" data-next aria-label="Sector siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
-        <ol class="wk__list" data-list>
-<li data-cat="Cinema" data-fmt="Filmmaking"><button class="wk__item" type="button" data-youtube="https://www.youtube.com/embed/sr2Yht9-VEA" data-poster="assets/img/red-diamond-teaser.jpg" data-orient="horizontal">
-<span class="wk__n">01</span><span class="wk__thumb"><img src="assets/img/red-diamond-teaser.jpg" alt="" loading="eager"></span>
-<span class="wk__brand">RED DIAMOND</span><span class="wk__dur">Teaser</span>
-<template><h2>RED DIAMOND</h2><p class="wk__sub">Official Teaser</p><p class="wk__desc">Watch the RED DIAMOND official teaser on YouTube. <a href="https://youtu.be/sr2Yht9-VEA" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></p></template>
-</button></li>
-<li data-cat="Cinema" data-fmt="Filmmaking"><button class="wk__item" type="button" data-youtube="https://www.youtube.com/embed/RHsgjfvh6_I" data-poster="assets/img/red-diamond-RHsgjfvh6_I.jpg" data-orient="horizontal">
-<span class="wk__n">02</span><span class="wk__thumb"><img src="assets/img/red-diamond-RHsgjfvh6_I.jpg" alt="" loading="eager"></span>
-<span class="wk__brand">RED DIAMOND</span><span class="wk__dur">Video 2</span>
-<template><h2>RED DIAMOND</h2><p class="wk__sub">Video 2</p><p class="wk__desc">Watch the RED DIAMOND official teaser on YouTube. <a href="https://youtu.be/RHsgjfvh6_I" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></p></template>
-</button></li>
-<li data-cat="Cinema" data-fmt="Filmmaking"><button class="wk__item" type="button" data-youtube="https://www.youtube.com/embed/ReYaBsr0AXs" data-poster="assets/img/red-diamond-ReYaBsr0AXs.jpg" data-orient="horizontal">
-<span class="wk__n">03</span><span class="wk__thumb"><img src="assets/img/red-diamond-ReYaBsr0AXs.jpg" alt="" loading="eager"></span>
-<span class="wk__brand">RED DIAMOND</span><span class="wk__dur">Video 3</span>
-<template><h2>RED DIAMOND</h2><p class="wk__sub">Video 3</p><p class="wk__desc">Watch the RED DIAMOND official teaser on YouTube. <a href="https://youtu.be/ReYaBsr0AXs" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></p></template>
-</button></li>
-<li data-cat="Cinema" data-fmt="Filmmaking"><button class="wk__item" type="button" data-youtube="https://www.youtube.com/embed/2zVCJ6DrY6w" data-poster="assets/img/red-diamond-2zVCJ6DrY6w.jpg" data-orient="horizontal">
-<span class="wk__n">04</span><span class="wk__thumb"><img src="assets/img/red-diamond-2zVCJ6DrY6w.jpg" alt="" loading="eager"></span>
-<span class="wk__brand">RED DIAMOND</span><span class="wk__dur">Video 4</span>
-<template><h2>RED DIAMOND</h2><p class="wk__sub">Video 4</p><p class="wk__desc">Watch the RED DIAMOND official teaser on YouTube. <a href="https://youtu.be/2zVCJ6DrY6w" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></p></template>
-</button></li>
-<li data-cat="Cinema" data-fmt="Filmmaking"><button class="wk__item" type="button" data-youtube="https://www.youtube.com/embed/wPaeBWHm3wc" data-poster="assets/img/red-diamond-wPaeBWHm3wc.jpg" data-orient="horizontal">
-<span class="wk__n">05</span><span class="wk__thumb"><img src="assets/img/red-diamond-wPaeBWHm3wc.jpg" alt="" loading="eager"></span>
-<span class="wk__brand">RED DIAMOND</span><span class="wk__dur">Video 5</span>
-<template><h2>RED DIAMOND</h2><p class="wk__sub">Video 5</p><p class="wk__desc">Watch the RED DIAMOND official teaser on YouTube. <a href="https://youtu.be/wPaeBWHm3wc" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></p></template>
-</button></li>
 
-<li data-cat="Cinema" data-fmt="Filmmaking"><button class="wk__item" type="button" data-youtube="https://www.youtube.com/embed/videoseries?list=PLzLzzfbcCUXp7XXc_8rEUxQbbPR1Gi-3j" data-poster="assets/img/red-diamond-teaser.jpg" data-orient="horizontal">
-<span class="wk__n">02</span><span class="wk__thumb"><img src="assets/img/red-diamond-teaser.jpg" alt="" loading="eager"></span>
-<span class="wk__brand">RED DIAMOND</span><span class="wk__dur">Playlist</span>
-<template><h2>RED DIAMOND</h2><p class="wk__sub">Official Playlist</p><p class="wk__desc">Watch the RED DIAMOND official playlist on YouTube. <a href="https://youtube.com/playlist?list=PLzLzzfbcCUXp7XXc_8rEUxQbbPR1Gi-3j" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></p></template>
-</button></li>
+      <div class="avf-filters" role="tablist" aria-label="Filter videos">
+        <button class="avf-filter is-active" type="button" data-cat="all">All</button>
+        <button class="avf-filter" type="button" data-cat="punjabi">Punjabi</button>
+        <button class="avf-filter" type="button" data-cat="hindi">Hindi</button>
+        <button class="avf-filter" type="button" data-cat="rap">Rap</button>
+        <button class="avf-filter" type="button" data-cat="regional">Regional</button>
+        <button class="avf-filter" type="button" data-cat="commercial">Commercial</button>
+      </div>
 
-          <li data-cat="Tecnología" data-fmt="Filmmaking"><button class="wk__item" type="button" data-video="assets/video/dji-una-tendencia-cinematografica.mp4" data-poster="assets/img/portadas/dji-una-tendencia-cinematografica.webp" data-orient="horizontal">
-            <span class="wk__n">01</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/dji-una-tendencia-cinematografica.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">DJI</span>
-            <span class="wk__dur">0:35</span>
-            <template><h2>DJI</h2><p class="wk__sub">A cinematic trend</p><p class="wk__desc">A piece for the DJI creator programme, published on social media. The team praised its creativity and invited further campaigns.</p></template>
-          </button></li>
-          <li data-cat="Viajes" data-fmt="Filmmaking"><button class="wk__item" type="button" data-video="assets/video/kampaoh-asi-se-siente-kampaoh.mp4" data-poster="assets/img/portadas/kampaoh-asi-se-siente-kampaoh.webp" data-orient="horizontal">
-            <span class="wk__n">02</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/kampaoh-asi-se-siente-kampaoh.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Kampaoh</span>
-            <span class="wk__dur">0:26</span>
-            <template><h2>Kampaoh</h2><p class="wk__sub">This is how Kampaoh feels</p><p class="wk__desc">An invitation to imagine a getaway to Kampaoh, selected by the brand to communicate its experience.</p></template>
-          </button></li>
-          <li data-cat="Automoción" data-fmt="Filmmaking"><button class="wk__item" type="button" data-video="assets/video/volkswagen-t-roc-diseno-en-movimiento.mp4" data-poster="assets/img/portadas/volkswagen-t-roc-diseno-en-movimiento.webp" data-orient="vertical">
-            <span class="wk__n">03</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/volkswagen-t-roc-diseno-en-movimiento.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Volkswagen T-Roc</span>
-            <span class="wk__dur">0:34</span>
-            <template><h2>Volkswagen T-Roc</h2><p class="wk__sub">Design in motion</p><p class="wk__desc">A vertical film presenting the T-Roc through the driving experience, with detailed shots and a sense of speed.</p></template>
-          </button></li>
-          <li data-cat="Finanzas" data-fmt="UGC"><button class="wk__item" type="button" data-video="assets/video/revolut-un-vlog-con-ritmo-de-campana.mp4" data-poster="assets/img/portadas/revolut-un-vlog-con-ritmo-de-campana.webp" data-orient="vertical">
-            <span class="wk__n">04</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/revolut-un-vlog-con-ritmo-de-campana.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Revolut</span>
-            <span class="wk__dur">1:00</span>
-            <template><h2>Revolut</h2><p class="wk__sub">A campaign-paced vlog</p><p class="wk__desc">UGC in vlog format, built around the brand message and told in the first person.</p></template>
-          </button></li>
-          <li data-cat="Tecnología" data-fmt="UGC"><button class="wk__item" type="button" data-video="assets/video/proton-tecnologia.mp4" data-poster="assets/img/portadas/proton-tecnologia.webp" data-orient="vertical">
-            <span class="wk__n">05</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/proton-tecnologia.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Proton</span>
-            <span class="wk__dur">0:31</span>
-            <template><h2>Proton</h2><p class="wk__sub">Privacy as a starting point</p><p class="wk__desc">An advertising script based on the brand brief, centred on what happens to the information we share with AI.</p></template>
-          </button></li>
-          <li data-cat="Automoción" data-fmt="UGC"><button class="wk__item" type="button" data-video="assets/video/cupra-1.mp4" data-poster="assets/img/portadas/cupra-1.webp" data-orient="vertical">
-            <span class="wk__n">06</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/cupra-1.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Cupra</span>
-            <span class="wk__dur">0:38</span>
-            <template><h2>Cupra</h2><p class="wk__sub">A natural video with polished editing</p><p class="wk__desc">A dynamic, natural video with polished editing and high image quality, as requested by the brand.</p></template>
-          </button></li>
-          <li data-cat="Automoción" data-fmt="Filmmaking"><button class="wk__item" type="button" data-video="assets/video/cupra-2.mp4" data-poster="assets/img/portadas/cupra-2.webp" data-orient="horizontal">
-            <span class="wk__n">07</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/cupra-2.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Cupra</span>
-            <span class="wk__dur">0:17</span>
-            <template><h2>Cupra</h2><p class="wk__sub">Aesthetics in every detail</p><p class="wk__desc">A social edit showcasing the car through its details and cinematic shots.</p></template>
-          </button></li>
-          <li data-cat="Automoción" data-fmt="Filmmaking"><button class="wk__item" type="button" data-video="assets/video/cupra-3.mp4" data-poster="assets/img/portadas/cupra-3.webp" data-orient="horizontal">
-            <span class="wk__n">08</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/cupra-3.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Cupra</span>
-            <span class="wk__dur">0:39</span>
-            <template><h2>Cupra</h2><p class="wk__sub">Mountain road</p><p class="wk__desc">A mountain driving experience designed to bring out the best in the car.</p></template>
-          </button></li>
-          <li data-cat="Tecnología" data-fmt="Filmmaking"><button class="wk__item" type="button" data-video="assets/video/dji-vacaciones-de-pelicula.mp4" data-poster="assets/img/portadas/dji-vacaciones-de-pelicula.webp" data-orient="horizontal">
-            <span class="wk__n">09</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/dji-vacaciones-de-pelicula.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">DJI</span>
-            <span class="wk__dur">0:18</span>
-            <template><h2>DJI</h2><p class="wk__sub">Cinematic holidays</p><p class="wk__desc"></p></template>
-          </button></li>
-          <li data-cat="Viajes" data-fmt="Filmmaking"><button class="wk__item" type="button" data-video="assets/video/kampaoh-una-reflexion-que-lleva-a-una-experiencia.mp4" data-poster="assets/img/portadas/kampaoh-una-reflexion-que-lleva-a-una-experiencia.webp" data-orient="horizontal">
-            <span class="wk__n">10</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/kampaoh-una-reflexion-que-lleva-a-una-experiencia.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Kampaoh</span>
-            <span class="wk__dur">1:41</span>
-            <template><h2>Kampaoh</h2><p class="wk__sub">A reflection brought to life</p><p class="wk__desc">A personal reflection introduces the Kampaoh experience. The story integrates the brand naturally through cinematic staging, colour and sound design, tailored to the social audience.</p></template>
-          </button></li>
-          <li data-cat="Automoción" data-fmt="Filmmaking"><button class="wk__item" type="button" data-video="assets/video/formula-1-la-experiencia-en-primera-persona.mp4" data-poster="assets/img/portadas/formula-1-la-experiencia-en-primera-persona.webp" data-orient="horizontal">
-            <span class="wk__n">11</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/formula-1-la-experiencia-en-primera-persona.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Formula 1</span>
-            <span class="wk__dur">0:28</span>
-            <template><h2>Formula 1</h2><p class="wk__sub">The experience in first person</p><p class="wk__desc">A personal project filmed entirely on an iPhone 16 Pro during a Formula 1 visit. Editing, colour and sound design create a cinematic account of the experience, published as an audiovisual showcase.</p></template>
-          </button></li>
-          <li data-cat="Automoción" data-fmt="Filmmaking"><button class="wk__item" type="button" data-video="assets/video/volkswagen-t-roc-cuando-cae-la-noche.mp4" data-poster="assets/img/portadas/volkswagen-t-roc-cuando-cae-la-noche.webp" data-orient="horizontal">
-            <span class="wk__n">12</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/volkswagen-t-roc-cuando-cae-la-noche.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Volkswagen T-Roc</span>
-            <span class="wk__dur">0:27</span>
-            <template><h2>Volkswagen T-Roc</h2><p class="wk__sub">When night falls</p><p class="wk__desc">A horizontal companion piece to the Volkswagen project explores the car’s lighting, interiors and details at night. A measured edit conveys comfort and appreciation of the design.</p></template>
-          </button></li>
-          <li data-cat="Automoción" data-fmt="Filmmaking"><button class="wk__item" type="button" data-video="assets/video/volkswagen-t-roc-el-coche-cuenta-su-historia.mp4" data-poster="assets/img/portadas/volkswagen-t-roc-el-coche-cuenta-su-historia.webp" data-orient="vertical">
-            <span class="wk__n">13</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/volkswagen-t-roc-el-coche-cuenta-su-historia.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Volkswagen T-Roc</span>
-            <span class="wk__dur">0:41</span>
-            <template><h2>Volkswagen T-Roc</h2><p class="wk__sub">The car tells its story</p><p class="wk__desc">A review focused on the vehicle’s features, combining explanations with carefully composed shots and a consistent cinematic finish.</p></template>
-          </button></li>
-          <li data-cat="Tecnología" data-fmt="UGC"><button class="wk__item" type="button" data-video="assets/video/ottocast-tecnologia.mp4" data-poster="assets/img/portadas/ottocast-tecnologia.webp" data-orient="vertical">
-            <span class="wk__n">14</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/ottocast-tecnologia.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Ottocast</span>
-            <span class="wk__dur">0:56</span>
-            <template><h2>Ottocast</h2><p class="wk__sub">Technology</p><p class="wk__desc"></p></template>
-          </button></li>
-          <li data-cat="Automoción" data-fmt="UGC"><button class="wk__item" type="button" data-video="assets/video/repsol-automocion.mp4" data-poster="assets/img/portadas/repsol-automocion.webp" data-orient="vertical">
-            <span class="wk__n">15</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/repsol-automocion.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">Repsol</span>
-            <span class="wk__dur">0:20</span>
-            <template><h2>Repsol</h2><p class="wk__sub">Automotive</p><p class="wk__desc"></p></template>
-          </button></li>
-          <li data-cat="Finanzas" data-fmt="UGC"><button class="wk__item" type="button" data-video="assets/video/etoro-inversion.mp4" data-poster="assets/img/portadas/etoro-inversion.webp" data-orient="vertical">
-            <span class="wk__n">16</span>
-            <span class="wk__thumb"><img src="assets/img/portadas/etoro-inversion.webp" alt="" loading="lazy" decoding="async"></span>
-            <span class="wk__brand">eToro</span>
-            <span class="wk__dur">0:31</span>
-            <template><h2>eToro</h2><p class="wk__sub">Investment</p><p class="wk__desc"></p></template>
-          </button></li>
-        </ol>
+      <div class="avf-grid" id="avf-grid"></div>
+    </div>
+  </section>
+</main>
+
+<div class="avf-modal" id="avf-modal" hidden role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="avf-modal__box">
+    <div class="avf-modal__frame">
+      <iframe id="modal-frame" src="" title="AVF Studios Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="avf-modal__bar">
+      <h2 id="modal-title"></h2>
+      <div class="avf-modal__actions">
+        <a class="avf-icon-btn" id="modal-yt" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open on YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>
+        </a>
+        <button class="avf-icon-btn" id="modal-close" type="button" aria-label="Close player">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
     </div>
-    <nav class="wk__legal" aria-label="Legal information"><a href="aviso-legal.html">Legal notice</a><a href="privacidad.html">Privacy</a><a href="cookies.html">Cookies</a></nav>
-  </section>
+  </div>
+</div>
 
-
-</main>
 <div class="wt" aria-hidden="true"></div>
+
 <script src="js/vendor/gsap.min.js?v=202612030130" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js?v=202612030130" defer></script>
-<script src="js/main.js?v=avf-youtube-3" defer></script>
+<script src="js/main.js?v=avf-original-intro-25" defer></script>
+<script>
+(function () {
+  var VIDEOS = [
+    { id: 'ReYaBsr0AXs', cat: 'punjabi', title: 'Sardi Teri Meri', thumb: 'assets/img/red-diamond-ReYaBsr0AXs.jpg' },
+    { id: '2zVCJ6DrY6w', cat: 'punjabi', title: 'Feel Good', thumb: 'assets/img/red-diamond-2zVCJ6DrY6w.jpg' },
+
+    { id: 'sr2Yht9-VEA', cat: 'regional', title: 'RED DIAMOND — Official Teaser', thumb: 'assets/img/red-diamond-teaser.jpg' },
+    { id: 'RHsgjfvh6_I', cat: 'regional', title: 'Dantela — Film Teaser 2', thumb: 'assets/img/red-diamond-RHsgjfvh6_I.jpg' },
+    { id: 'wPaeBWHm3wc', cat: 'regional', title: 'Maan Ja Na', thumb: 'assets/img/red-diamond-wPaeBWHm3wc.jpg' },
+    { id: 'h5tNTnZHPEw', cat: 'regional', title: 'Fagun' },
+    { id: 'IfuK6nzfmxg', cat: 'regional', title: 'Sun Le Re' },
+    { id: 'NyQGcWRj-1Q', cat: 'regional', title: 'Mann Mor Jhume' },
+    { id: 'KcP2CoQdWvw', cat: 'regional', title: 'Tor Surta' },
+    { id: 'RrRDD1WDF-k', cat: 'regional', title: 'Tor Muskaan' },
+    { id: 'hmlLwVxSUms', cat: 'regional', title: 'Tai Mor Jaan' },
+    { id: '8o-9vEEl4P8', cat: 'regional', title: 'Mann Mor' },
+    { id: 'leJLw48KEXo', cat: 'regional', title: 'Maha B Rath' },
+    { id: 'b013PbAdMCc', cat: 'regional', title: 'Bhul Gyi Kya?' },
+
+    { id: 'NeIJhgyJdNc', cat: 'rap', title: 'SWAPZERO — Sar Pe Hai Aai' },
+    { id: 'g0LLbnn6ops', cat: 'rap', title: 'RUDRA x GRAVITY — Street Smart' },
+    { id: '5hBldVxIJ24', cat: 'rap', title: 'RONNY XD x Arth — Ek Aur' },
+    { id: 'RoBtCDwQzAE', cat: 'rap', title: 'Rapper Ankit — Seva Johar' },
+    { id: 'T8JKxV4XvJ0', cat: 'rap', title: 'Rapper Aniruddha — Tabaahi' },
+    { id: '9DTzYW4SAXE', cat: 'rap', title: 'ARTH — Ghost Writer' },
+    { id: '9TcB-xQpsW8', cat: 'rap', title: 'Ketan 420 — Dil Vil Pyar Vyar 3.0' },
+    { id: 'rzmgXnHFOlQ', cat: 'rap', title: 'Saga Gang — Khatma' },
+    { id: 'UjBwbri-3Hk', cat: 'rap', title: 'Saga Gang — Saga Anthem' },
+    { id: '1ReM4wohtHo', cat: 'rap', title: 'Saga Gang — Bulati Hai Magar' },
+    { id: 'W5saIbhxgdM', cat: 'rap', title: 'HP & Dexter — Bhole Trance' },
+    { id: 'G1prm86t9eY', cat: 'rap', title: 'MILIM — Story' },
+    { id: '4zOS6SOdzM0', cat: 'rap', title: 'Sage Mode Battle — Teaser' },
+
+    { id: 'Wo9PfCEqZqg', cat: 'hindi', title: 'Love Cosmos' },
+    { id: 'MUqO8zFkIf0', cat: 'hindi', title: 'Tushar ft. Rishabh — Into It' },
+    { id: 'jzVScxh9yao', cat: 'hindi', title: 'BraveWrld — Bluetick' },
+    { id: 'nq53mFSHoko', cat: 'hindi', title: 'Dariya' },
+    { id: 'PB2rcTtw9ic', cat: 'hindi', title: 'Ab Tak Nahi' },
+    { id: 'sPNvaaD1IZU', cat: 'hindi', title: 'Tere Sang' },
+    { id: 'i-CIhLMErjk', cat: 'hindi', title: 'Tum Ho To' },
+    { id: '1YIFRBK_g6w', cat: 'hindi', title: 'Arzoo' },
+    { id: 'PY3uIWtHh-U', cat: 'hindi', title: 'Zarurat Nahi' },
+    { id: 'MAvtwbw8o1o', cat: 'hindi', title: 'Gulaabo — Sanjith Hegde' },
+    { id: 'Aip_WC-AhEE', cat: 'hindi', title: 'KIPPER — Fantasy' },
+    { id: 'N-eYBjkJs-A', cat: 'hindi', title: 'KIPPER — CG 07' },
+    { id: 'NJO4deLEu0o', cat: 'hindi', title: 'Mera Shyam Aa Jata' },
+
+    { id: 'rX7nGJB2aSs', cat: 'commercial', title: 'Juhi Vyas — Showreel' },
+    { id: 'b9mWNSSzqXc', cat: 'commercial', title: 'KTM RC 200 Shoot' },
+    { id: 'N8X_uN-XP34', cat: 'commercial', title: 'HUMAN — Choreography Film' },
+    { id: '1J58Z1TfOY0', cat: 'commercial', title: 'Geeta Govinda — Choreography' },
+    { id: 'lTwoBdkK0Zg', cat: 'commercial', title: 'Veena Sendre — India' }
+  ];
+
+  var grid = document.getElementById('avf-grid');
+  var filters = Array.prototype.slice.call(document.querySelectorAll('.avf-filter'));
+  var modal = document.getElementById('avf-modal');
+  var mFrame = document.getElementById('modal-frame');
+  var mTitle = document.getElementById('modal-title');
+  var mYt = document.getElementById('modal-yt');
+  var mClose = document.getElementById('modal-close');
+  var cards = [];
+
+  function openModal(v) {
+    mFrame.src = 'https://www.youtube.com/embed/' + v.id + '?autoplay=1&rel=0';
+    mTitle.textContent = v.title;
+    mYt.href = 'https://youtu.be/' + v.id;
+    modal.hidden = false;
+  }
+  function closeModal() {
+    modal.hidden = true;
+    mFrame.src = '';
+  }
+  mClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (ev) { if (ev.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  VIDEOS.forEach(function (v) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'avf-vcard';
+    btn.setAttribute('data-cat', v.cat);
+    var thumb = v.thumb || ('https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg');
+    btn.innerHTML =
+      '<div class="avf-vcard__pic">' +
+        '<img src="' + thumb + '" alt="" loading="lazy" decoding="async">' +
+        '<span class="avf-vcard__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>' +
+      '</div>' +
+      '<h3 class="avf-vcard__title">' + v.title + '</h3>';
+    btn.addEventListener('click', function () { openModal(v); });
+    grid.appendChild(btn);
+    cards.push(btn);
+  });
+
+  function setCategory(cat) {
+    filters.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-cat') === cat); });
+    cards.forEach(function (c) {
+      c.hidden = !(cat === 'all' || c.getAttribute('data-cat') === cat);
+    });
+  }
+
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () { setCategory(btn.getAttribute('data-cat')); });
+  });
+
+  var initialCat = new URLSearchParams(window.location.search).get('cat');
+  if (initialCat && ['all', 'punjabi', 'hindi', 'rap', 'regional', 'commercial'].indexOf(initialCat) >= 0) {
+    setCategory(initialCat);
+  }
+})();
+</script>
 </body>
 </html>

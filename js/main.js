@@ -38,8 +38,8 @@
 
   var isDesk = function () { return window.innerWidth >= 900; };
   var onIndex = !!$('.intro');
-  var MENU = ['inicio', 'enfoque', 'sobre-mi', 'mejores-videos', 'marcas', 'servicios', 'proceso', 'tarifas', 'contacto', 'trabajos'];
-  var NAMES = { 'inicio': 'Home', 'enfoque': 'Approach', 'sobre-mi': 'About us', 'mejores-videos': 'Featured videos', 'marcas': 'Results', 'servicios': 'Services', 'proceso': 'Process', 'tarifas': 'Behind the scenes', 'contacto': 'Contact', 'preguntas': 'Questions', 'trabajos': 'Work' };
+  var MENU = ['inicio', 'sobre-mi', 'mejores-videos', 'marcas', 'servicios', 'tarifas', 'contacto', 'trabajos'];
+  var NAMES = { 'inicio': 'Home', 'sobre-mi': 'About us', 'mejores-videos': 'Featured videos', 'marcas': 'Brands', 'servicios': 'Services', 'tarifas': 'See how we work', 'contacto': 'Contact', 'trabajos': 'Work' };
 
   // Posiciones especiales dentro de las secciones fijadas (las rellenan sus animaciones)
   var anchors = {};
@@ -396,6 +396,7 @@
     }
 
     afterJump.push(function () {
+      veilDrawn = vs.p; drawVeil(vs.p);
       if (tl.time() >= tl.labels.best - 0.08 || window.scrollY >= anchors['mejores-videos']() - 2) {
         onD = true; titleTl.pause().progress(1);
       }
@@ -859,31 +860,8 @@
      ------------------------------------------------------------------ */
   function initServices() {
     var section = $('.services');
-    if (!section || !motion || !hasGsap) return;
-    var stage = $('.services__stage', section);
-    var cards = $$('.svc-card', section);
-    var title = $('.services__title', section);
-    if (!stage || !cards.length) return;
-    section.classList.add('services-sequence');
-    var distance = function () { return Math.max(window.innerHeight * 0.8, 420); };
-    gsap.set(cards, { y: distance, autoAlpha: 0 });
-    var timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: section, start: 'top top', pin: stage,
-        end: function () { return '+=' + Math.round(distance() * (cards.length + 0.8)); },
-        scrub: mob ? 0.45 : 0.65, invalidateOnRefresh: true, anticipatePin: 1, refreshPriority: 8
-      },
-      defaults: { ease: 'none' }
-    });
-    if (title) timeline.to(title, { autoAlpha: 0, y: -24, duration: 0.35 }, 0.4);
-    cards.forEach(function (card, i) {
-      var t = 0.65 + i;
-      timeline.fromTo(card, { y: function () { return distance(); }, autoAlpha: 0 }, {
-        y: 0, autoAlpha: 1, duration: 0.3, immediateRender: false
-      }, t);
-      timeline.to(card, { y: function () { return -distance(); }, autoAlpha: 0, duration: 0.3 }, t + 0.7);
-    });
-    anchors['servicios'] = function () { return timeline.scrollTrigger.start; };
+    if (!section) return;
+    anchors['servicios'] = function () { return section.offsetTop; };
   }
 
   /* ------------------------------------------------------------------ */
@@ -964,6 +942,133 @@
      5. Tarifas: la imagen crece entre «Tarifas» y «fee»
      ------------------------------------------------------------------ */
   function initFeesIntro() {
+    var sec = $('.crew-section');
+    if (sec) {
+      anchors['tarifas'] = function () { return sec.offsetTop; };
+      var reels = $$('.crew-card', sec);
+      reels.forEach(function (card) {
+        function toggleReel() {
+          var src = card.getAttribute('data-reel');
+          if (!src) return;
+          var vid = $('video', card);
+          if (!vid) {
+            vid = document.createElement('video');
+            vid.src = src;
+            vid.setAttribute('playsinline', '');
+            vid.controls = true;
+            vid.preload = 'metadata';
+            vid.addEventListener('play', function () {
+              reels.forEach(function (other) {
+                if (other !== card) {
+                  var ov = $('video', other);
+                  if (ov && !ov.paused) ov.pause();
+                  other.classList.remove('is-playing');
+                }
+              });
+              card.classList.add('is-playing');
+            });
+            vid.addEventListener('pause', function () { card.classList.remove('is-playing'); });
+            vid.addEventListener('ended', function () { card.classList.remove('is-playing'); });
+            card.appendChild(vid);
+          }
+          if (vid.paused) {
+            var p = vid.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            vid.pause();
+          }
+        }
+        card.addEventListener('click', function (ev) {
+          if (ev.target && ev.target.tagName === 'VIDEO' && card.classList.contains('is-playing')) return;
+          toggleReel();
+        });
+        card.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleReel(); }
+        });
+      });
+    }
+    // Interactive Touch Swipe + Mouse Drag + Seamless Auto-Glide for Featured Videos
+    safe(function () {
+      var rows = $$('.reel-row');
+      rows.forEach(function (row, idx) {
+        var dir = idx % 2 === 0 ? 1 : -1;
+        var speed = 0.65 * dir;
+        var paused = false, dragging = false, moved = false, startX = 0, startScroll = 0, resumeT;
+        var half = function () { return row.scrollWidth / 2; };
+        if (dir < 0) row.scrollLeft = Math.max(0, half());
+
+        row.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'touch') { paused = true; clearTimeout(resumeT); return; }
+          dragging = true; moved = false; paused = true; clearTimeout(resumeT);
+          startX = e.clientX; startScroll = row.scrollLeft;
+          row.classList.add('is-dragging');
+        });
+        window.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          var dx = e.clientX - startX;
+          if (Math.abs(dx) > 5) moved = true;
+          row.scrollLeft = startScroll - dx;
+        }, { passive: true });
+        window.addEventListener('pointerup', function () {
+          if (!dragging) return;
+          dragging = false;
+          row.classList.remove('is-dragging');
+          resumeT = setTimeout(function () { paused = false; }, 1200);
+        });
+        row.addEventListener('touchend', function () {
+          resumeT = setTimeout(function () { paused = false; }, 1200);
+        }, { passive: true });
+        row.addEventListener('mouseenter', function () { paused = true; });
+        row.addEventListener('mouseleave', function () { if (!dragging) paused = false; });
+        row.addEventListener('click', function (e) {
+          if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+        }, true);
+
+        var vis = true;
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }).observe(row);
+        }
+        (function tick() {
+          if (vis && !paused && !dragging && !reduce) {
+            var h = half();
+            if (h > 0) {
+              row.scrollLeft += speed;
+              if (dir > 0 && row.scrollLeft >= h) row.scrollLeft -= h;
+              else if (dir < 0 && row.scrollLeft <= 1) row.scrollLeft += h;
+            }
+          }
+          requestAnimationFrame(tick);
+        })();
+      });
+    });
+
+    // Mouse drag support on Crew Reels grid
+    safe(function () {
+      var grid = $('.crew-grid');
+      if (!grid) return;
+      var dragging = false, moved = false, startX = 0, startScroll = 0;
+      grid.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') return;
+        dragging = true; moved = false;
+        startX = e.clientX; startScroll = grid.scrollLeft;
+        grid.classList.add('is-dragging');
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 5) moved = true;
+        grid.scrollLeft = startScroll - dx;
+      }, { passive: true });
+      window.addEventListener('pointerup', function () {
+        if (!dragging) return;
+        dragging = false;
+        grid.classList.remove('is-dragging');
+      });
+      grid.addEventListener('click', function (e) {
+        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+      }, true);
+    });
+
     var wrap = $('.fees__intro');
     if (!wrap || !motion) return;
     var row = $('.fees__row', wrap);
@@ -1749,11 +1854,7 @@
   var busy = false;
   function bgOf(id) {
     var el = id && document.getElementById(id);
-    if (id === 'inicio') return '#FFFFFF';
-    if (id === 'trabajos') return '#F5F4F1';
-    if (!el || id === 'enfoque' || id === 'sobre-mi') return '#1A1A1C';
-    if (id === 'tarifas') return '#F5F4F1';
-    if (id === 'inicio') return '#FFFFFF';
+    if (!el || id === 'inicio' || id === 'sobre-mi' || id === 'mejores-videos' || id === 'marcas' || id === 'servicios' || id === 'tarifas' || id === 'contacto' || id === 'trabajos') return '#0a0a0f';
     while (el && el !== document.body) {
       var c = getComputedStyle(el).backgroundColor;
       if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) return c;
@@ -2061,6 +2162,7 @@
   function initBrands() {
     var sec = $('.brands'); if (!sec) return;
     var ring = $('.ring', sec), items = $$('.ring__it', sec);
+    if (!ring) return;
     var rot = 0, target = 0, visible = false, lastY = window.scrollY, raf = 0;
     // CINTA en WebGL: todos los logos se pintan en una sola tira (una imagen
     // larga) que se enrolla en un cilindro. Así el logo se dobla en las curvas
