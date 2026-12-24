@@ -1001,18 +1001,38 @@
         });
       });
     }
-    // Interactive Touch Swipe + Mouse Drag + Seamless Auto-Glide for Featured Videos
+    // Interactive Touch Swipe + Mouse Drag + Trackpad Wheel + Seamless Auto-Glide for Featured Videos
     safe(function () {
       var rows = $$('.reel-row');
       rows.forEach(function (row, idx) {
         var dir = idx % 2 === 0 ? 1 : -1;
-        var speed = 0.65 * dir;
-        var paused = false, dragging = false, moved = false, startX = 0, startScroll = 0, resumeT;
+        var speed = 0.45 * dir;
+        var paused = false, dragging = false, moved = false, startX = 0, startScroll = 0, resumeT, progScroll = false;
         var half = function () { return row.scrollWidth / 2; };
+        var pauseFor = function (ms) {
+          paused = true;
+          clearTimeout(resumeT);
+          resumeT = setTimeout(function () { if (!dragging) paused = false; }, ms);
+        };
         if (dir < 0) row.scrollLeft = Math.max(0, half());
 
+        row.addEventListener('touchstart', function () { pauseFor(4000); }, { passive: true });
+        row.addEventListener('touchend', function () { pauseFor(4000); }, { passive: true });
+        row.addEventListener('wheel', function (e) {
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) pauseFor(4000);
+        }, { passive: true });
+        row.addEventListener('scroll', function () {
+          if (progScroll) return;
+          pauseFor(4000);
+          var h = half();
+          if (h > 0) {
+            if (row.scrollLeft <= 1) { progScroll = true; row.scrollLeft += h; progScroll = false; }
+            else if (row.scrollLeft >= h * 1.96) { progScroll = true; row.scrollLeft -= h; progScroll = false; }
+          }
+        }, { passive: true });
+
         row.addEventListener('pointerdown', function (e) {
-          if (e.pointerType === 'touch') { paused = true; clearTimeout(resumeT); return; }
+          if (e.pointerType === 'touch') { pauseFor(4000); return; }
           dragging = true; moved = false; paused = true; clearTimeout(resumeT);
           startX = e.clientX; startScroll = row.scrollLeft;
           row.classList.add('is-dragging');
@@ -1020,19 +1040,24 @@
         window.addEventListener('pointermove', function (e) {
           if (!dragging) return;
           var dx = e.clientX - startX;
-          if (Math.abs(dx) > 5) moved = true;
-          row.scrollLeft = startScroll - dx;
+          if (Math.abs(dx) > 6) moved = true;
+          var h = half();
+          var next = startScroll - dx;
+          if (h > 0) {
+            if (next < 1) { next += h; startScroll += h; }
+            else if (next >= h * 1.96) { next -= h; startScroll -= h; }
+          }
+          progScroll = true;
+          row.scrollLeft = next;
+          progScroll = false;
         }, { passive: true });
         window.addEventListener('pointerup', function () {
           if (!dragging) return;
           dragging = false;
           row.classList.remove('is-dragging');
-          resumeT = setTimeout(function () { paused = false; }, 1200);
+          pauseFor(4000);
         });
-        row.addEventListener('touchend', function () {
-          resumeT = setTimeout(function () { paused = false; }, 1200);
-        }, { passive: true });
-        row.addEventListener('mouseenter', function () { paused = true; });
+        row.addEventListener('mouseenter', function () { paused = true; clearTimeout(resumeT); });
         row.addEventListener('mouseleave', function () { if (!dragging) paused = false; });
         row.addEventListener('click', function (e) {
           if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
@@ -1046,9 +1071,11 @@
           if (vis && !paused && !dragging && !reduce) {
             var h = half();
             if (h > 0) {
+              progScroll = true;
               row.scrollLeft += speed;
               if (dir > 0 && row.scrollLeft >= h) row.scrollLeft -= h;
               else if (dir < 0 && row.scrollLeft <= 1) row.scrollLeft += h;
+              progScroll = false;
             }
           }
           requestAnimationFrame(tick);
@@ -2425,28 +2452,20 @@
   try { vtArriving = vtArriving || !!sessionStorage.getItem('vt'); } catch (e) { /* nada */ }
 
   safe(initIntro);
-  function initRest() {
-    safe(initStack);
-    safe(initBrands);
-    safe(initServices);
-    safe(initProcess);
-    safe(initFeesIntro);
-    safe(initFolder);
-    safe(initFeesExit);
-    safe(initForm);
-    safe(initAccordion);
-    safe(initPageEnd);
-    safe(initWorks);
-    safe(initTitles);
-    safe(initRoll);
-    window.__ready = true;
-  }
-
-  if (vtArriving || ptFlag) {
-    initRest();
-  } else {
-    requestAnimationFrame(function () { setTimeout(initRest, 0); });
-  }
+  safe(initStack);
+  safe(initBrands);
+  safe(initServices);
+  safe(initProcess);
+  safe(initFeesIntro);
+  safe(initFolder);
+  safe(initFeesExit);
+  safe(initForm);
+  safe(initAccordion);
+  safe(initPageEnd);
+  safe(initWorks);
+  safe(initTitles);
+  safe(initRoll);
+  window.__ready = true;
   // al volver desde Trabajos: al punto exacto donde estaba la persona (o, si la
   // ventana ha cambiado de tamaño, al principio de su sección)
   var backTarget;
