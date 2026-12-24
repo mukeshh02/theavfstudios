@@ -3655,3 +3655,129 @@ html.pt-on .avf-loader,
   }
   .founder-pic { border-radius: 14px; }
 }
+
+/* 3D Director Stage (#founder — Anurag Nirmalkar, Zero Paragraphs) */
+.founder-sec.founder-sec--3d {
+  position: relative;
+  background: #0a0a0f;
+  padding: clamp(28px, 4vh, 52px) 0 0;
+  overflow: hidden;
+}
+.founder3d-stage {
+  position: relative;
+  min-height: clamp(440px, 68vh, 620px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  overflow: hidden;
+}
+.founder3d-glow {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(56vw, 620px);
+  height: min(56vw, 620px);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(234, 76, 57, .34) 0%, rgba(214, 161, 78, .14) 38%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+.founder3d-type {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  user-select: none;
+}
+.founder3d-word {
+  margin: 0;
+  font-family: "Kanit", var(--title), sans-serif;
+  font-weight: 800;
+  line-height: .9;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 52%, #7e7e86 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.founder3d-word--top {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+  font-size: clamp(42px, 8vw, 120px);
+  white-space: nowrap;
+}
+.founder3d-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 22vw) 1fr;
+  align-items: center;
+  padding: 0 clamp(20px, 5vw, 72px);
+}
+.founder3d-line .founder3d-word {
+  font-size: clamp(32px, 6.4vw, 98px);
+  white-space: nowrap;
+}
+.founder3d-line .founder3d-word:first-child {
+  grid-column: 1;
+  justify-self: end;
+  padding-right: clamp(10px, 2vw, 28px);
+}
+.founder3d-line .founder3d-word:last-child {
+  grid-column: 3;
+  justify-self: start;
+  padding-left: clamp(10px, 2vw, 28px);
+}
+.founder3d-model {
+  position: relative;
+  z-index: 3;
+  width: min(50vw, 440px);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.founder3d-model img {
+  width: 100%;
+  height: auto;
+  max-height: 58vh;
+  object-fit: contain;
+  display: block;
+}
+.founder3d-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  z-index: 4;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.founder3d-bar .soc {
+  background: rgba(16, 16, 20, .78);
+  border: 1px solid rgba(255, 255, 255, .2);
+  color: #f5f4f1;
+}
+.founder3d-bar .soc:hover {
+  background: var(--magma);
+  border-color: var(--magma);
+  color: #fff;
+}
+@media (max-width: 899px) {
+  .founder3d-stage { min-height: 410px; }
+  .founder3d-word--top { top: 6%; font-size: clamp(36px, 11vw, 58px); }
+  .founder3d-line { top: 38%; grid-template-columns: 1fr 26vw 1fr; padding: 0 12px; }
+  .founder3d-line .founder3d-word { font-size: clamp(22px, 6.2vw, 40px); }
+  .founder3d-model { width: min(76vw, 300px); }
+  .founder3d-model img { max-height: 42vh; }
+}
