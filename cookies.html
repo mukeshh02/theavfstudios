@@ -3,103 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Cookie policy — AVF Studios</title>
-  <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#0C0C0D">
+  <title>Cookie Policy — AVF Studios</title>
+  <meta name="theme-color" content="#0a0a0f">
   <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="assets/img/icono-192.png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/InterTight-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=avf-hero-2">
-  <script>
-    (function (d) {
-      d.classList.add('js');
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        d.classList.add('has-motion');
-        // Red de seguridad: si las animaciones no llegan a funcionar, se muestra todo
-        // sin animar. Solo salta si los scripts fallan (DOMContentLoaded llega después de
-        // ejecutarlos) o si a los 15 s aún no han llegado; antes saltaba a los 4 s y, con
-        // conexión lenta, dejaba la web a medias (30/11). window.__sinAnim avisa a main.js.
-        var sinAnim = function () { if (!window.gsap || !window.__ready) { window.__sinAnim = true; d.classList.remove('has-motion'); } };
-        document.addEventListener('DOMContentLoaded', function () { setTimeout(sinAnim, 0); });
-        setTimeout(sinAnim, 15000);
-      }
-    })(document.documentElement);
-  </script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body { background: #0a0a0f; color: #f5f4f1; }
+    .legal-page { max-width: 780px; margin: 0 auto; padding: clamp(40px, 8vh, 90px) var(--gutter); }
+    .legal-page h1 { font: 600 clamp(32px, 5vw, 56px)/1.02 var(--title); letter-spacing: -.04em; margin: 16px 0 28px; }
+    .legal-page h2 { font: 600 20px/1.3 var(--title); margin: 28px 0 10px; color: #fff; }
+    .legal-page p { color: rgba(245,244,241,.74); line-height: 1.65; margin: 0 0 14px; }
+    .legal-page a { color: var(--magma); }
+  </style>
 </head>
-<body data-page="legal">
-<a class="skip" href="#main">Skip to content</a>
-<header class="hdr" data-hdr>
-  <div class="hdr__right">
-    <nav class="island" data-island aria-label="Main menu">
-      <button class="island__bar" type="button" aria-expanded="false" aria-controls="menu-list">
-        <span class="island__now">Menu</span>
-        <span class="island__dot" aria-hidden="true"></span>
-      </button>
-      <div class="island__panel">
-        <div class="island__head"><span>Sections</span><button class="island__close" type="button">Close</button></div>
-        <ul class="island__list" id="menu-list">
-          <li><a href="index.html#inicio" data-go="inicio"><span>01</span>Home</a></li><li><a href="index.html#sobre-mi" data-go="sobre-mi"><span>03</span>About us</a></li><li><a href="index.html#mejores-videos" data-go="mejores-videos"><span>04</span>Featured videos</a></li><li><a href="index.html#marcas" data-go="marcas"><span>05</span>Results</a></li><li><a href="index.html#servicios" data-go="servicios"><span>06</span>Services</a></li><li><a href="index.html#proceso" data-go="proceso"><span>07</span>Process</a></li><li><a href="index.html#tarifas" data-go="tarifas"><span>08</span>Behind the scenes</a></li><li><a href="index.html#contacto" data-go="contacto"><span>09</span>Contact</a></li><li class="island__work"><a href="trabajos.html" data-go="trabajos"><span>11</span>Work<i class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li>
-        </ul>
-      </div>
-    </nav>
-    <a class="cta-btn" href="index.html#contacto" data-go="contacto">Contact<span class="cta-btn__ic" aria-hidden="true">
-      <svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      <svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </span></a>
-  </div>
-</header>
-<main id="main">
-  <section class="page-top" data-theme="dark" data-name="Política de cookies">
-    <div class="wrap">
-      <h1 class="label">Cookie policy</h1>
-      <p class="legal__date">Last updated: 30 November 2026</p>
-    </div>
-  </section>
-  <section class="legal" data-theme="light">
-    <div class="wrap legal__body">
-<h2>1. What are cookies?</h2>
-<p>Cookies are small files some websites store in your browser to remember information about your visit.</p>
-
-<h2>2. Cookies used by this website</h2>
-<p><strong>This website does not use analytics, advertising or social media cookies</strong>, whether first-party or third-party. No consent banner is therefore displayed.</p>
-<ul>
-  <li>Fonts, images and videos are loaded from the website’s own server without connecting to external services.</li>
-  <li>Forms are submitted without installing cookies in your browser.</li>
-  <li>To support page transitions, such as returning to your previous scroll position, the site stores a temporary technical marker in your browser. It is deleted when you close the tab and cannot identify you.</li>
-</ul>
-<p>Your browser may cache website files temporarily to load them faster. This is not a cookie and cannot identify you.</p>
-
-<h2>3. Changes</h2>
-<p>If non-essential tools such as visitor analytics are added in future, this policy will be updated and your consent requested before activation.</p>
-
-<h2>4. Managing cookies</h2>
-<p>You can view and delete cookies in your browser settings (Chrome, Safari, Firefox or Edge). For questions, email <a href="mailto:Theavfstudio@gmail.com">Theavfstudio@gmail.com</a>.</p>
-    </div>
-  </section>
-</main>
-<footer class="footer" data-theme="dark">
-  <div class="wrap">
-    <div class="footer__top">
-      <p class="footer__cta">Have a product with a story worth telling?</p>
-      <div class="footer__links">
-        <a class="soc" href="https://youtube.com/playlist?list=PLzLzzfbcCUXp7XXc_8rEUxQbbPR1Gi-3j" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>YouTube</a>
-        
-        <a class="soc" href="mailto:Theavfstudio@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Theavfstudio@gmail.com</a>
-      </div>
-    </div>
-    <p class="footer__word" aria-hidden="true">avfstudios<span class="dot">.</span></p>
-    <div class="footer__bottom">
-      <div class="footer__meta"><span>© <span data-year>2026</span> AVF Studios · Creative Production</span><nav class="footer__legal" aria-label="Legal information"><a href="aviso-legal.html">Legal notice</a><a href="privacidad.html">Privacy</a><a href="cookies.html">Cookies</a></nav></div>
-      <nav aria-label="Footer"><a href="index.html#mejores-videos" data-go="mejores-videos">Featured videos</a><a href="trabajos.html">Work</a><a href="index.html#tarifas" data-go="tarifas">Behind the scenes</a><a href="index.html#contacto" data-go="contacto">Contact</a></nav>
-    </div>
-  </div>
-</footer>
-<div class="wt" aria-hidden="true"></div>
-<script src="js/vendor/gsap.min.js?v=202612030130" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js?v=202612030130" defer></script>
-<script src="js/main.js?v=202612030130" defer></script>
+<body>
+  <main class="legal-page">
+    <a class="cta-btn cta-btn--back" href="index.html">
+      <span class="cta-btn__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
+      Back to website
+    </a>
+    <h1>Cookie Policy</h1>
+    <h2>1. Essential Storage</h2>
+    <p>This website uses browser <code>sessionStorage</code> solely to coordinate smooth page transitions and scroll restoration between the main portfolio and the Work archive. No tracking or advertising cookies are stored by AVF Studios.</p>
+    <h2>2. Third-Party Embeds</h2>
+    <p>When you open and play a YouTube video inside the Work modal, YouTube may set functional cookies according to your browser settings and Google's cookie policy.</p>
+    <h2>3. Contact</h2>
+    <p>For any questions, email <a href="mailto:Theavfstudio@gmail.com">Theavfstudio@gmail.com</a>.</p>
+  </main>
 </body>
 </html>

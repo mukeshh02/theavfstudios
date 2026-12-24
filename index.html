@@ -20,6 +20,8 @@
   <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/InterTight-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/avf-hero-headroom.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/img/avf-gold-logo.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css?v=avf-original-intro-25">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,6 +130,12 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
   </script>
 </head>
 <body>
+<div class="avf-loader" id="avf-loader" aria-hidden="true">
+  <div class="avf-loader__in">
+    <img src="assets/img/avf-gold-logo.webp" alt="">
+    <span class="avf-loader__bar"><i></i></span>
+  </div>
+</div>
 <div class="pt" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hdr" data-hdr>

@@ -440,7 +440,10 @@
     drawVeil(0);
     onResizeW(function () { drawVeil(vs.p); });
     var veilDrawn = 0;
-    gsap.ticker.add(function () { if (vs.p !== veilDrawn) { veilDrawn = vs.p; drawVeil(vs.p); } });
+    gsap.ticker.add(function () {
+      if (window.scrollY <= 1 && tl && tl.progress() <= 0.002 && vs.p !== 0) vs.p = 0;
+      if (vs.p !== veilDrawn) { veilDrawn = vs.p; drawVeil(vs.p); }
+    });
 
     gsap.set(frame, { left: 0, top: 0, width: '100%', height: '100%', borderRadius: 0, visibility: 'hidden', opacity: 1, clipPath: 'none' });
 
@@ -463,7 +466,7 @@
         onUpdate: function (self) {
           var t = self.progress * tl.duration();
           introPhase = t < 1.0 ? 'inicio' : (t < tl.labels.split + 0.7 ? 'sobre-mi' : 'mejores-videos');
-          setOpen(self.progress > 0.92);
+          setOpen(t >= tl.labels.split + 0.7);
           about.classList.toggle('is-live', self.progress > 0.3 && !onC);
         }
       }
@@ -482,7 +485,6 @@
       .to(media, { scale: 1.08, duration: 1.0 }, 0)
       .fromTo(model, { y: function () { return window.innerHeight * 1.08; } }, { y: 0, duration: 1.0, ease: 'none' }, 0)
       .set(frame, { visibility: 'visible' }, 1.0)
-      .set(hero, { visibility: 'hidden' }, 1.0)
       .fromTo(glows, { scale: 0 }, { scale: 1, duration: 0.4, ease: 'power2.out' }, 1.0)
       .fromTo(wordTop, { y: function () { return -window.innerHeight * 0.45; } }, { y: 0, duration: 0.55, ease: 'power3.out' }, 1.0)
       .fromTo(wordLeft, { x: function () { return -window.innerWidth * 0.55; } }, { x: 0, duration: 0.55, ease: 'power3.out' }, 1.04)
@@ -2095,7 +2097,8 @@
   var vtOk = !!(window.PageRevealEvent && window.CSS && CSS.supports && CSS.supports('view-transition-name', 'none'));
   function pageShift(href, type) {
     try { sessionStorage.setItem('vt', type); } catch (e) { return false; }
-    window.location.href = href;
+    if (type === 'shift-back') window.location.replace(href);
+    else window.location.href = href;
     return true;
   }
   function goPage(href, id) {
@@ -2140,7 +2143,7 @@
       if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
       ev.preventDefault();
       if (PAGE_FX === 'shift' && vtOk && pageShift(backHref, 'shift-back')) return;
-      ptCover(-1, function () { window.location.href = backHref; });
+      ptCover(-1, function () { window.location.replace(backHref); });
     });
   }
   document.addEventListener('click', function (ev) {
@@ -2364,6 +2367,27 @@
   /* ------------------------------------------------------------------
      Arranque
      ------------------------------------------------------------------ */
+  // Cinema Preloader dismiss (on fonts+load or 1.2s max) + mobile orientation refresh
+  safe(function () {
+    var loader = document.getElementById('avf-loader');
+    if (loader) {
+      var hideLoader = function () { loader.classList.add('is-done'); };
+      var maxT = setTimeout(hideLoader, 1200);
+      Promise.all([
+        document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
+        new Promise(function (res) {
+          if (document.readyState === 'complete') res();
+          else window.addEventListener('load', res, { once: true });
+        })
+      ]).then(function () { clearTimeout(maxT); setTimeout(hideLoader, 180); });
+    }
+    var orientT;
+    window.addEventListener('orientationchange', function () {
+      clearTimeout(orientT);
+      orientT = setTimeout(function () { if (hasGsap) ScrollTrigger.refresh(true); }, 250);
+    });
+  });
+
   safe(initIntro);
   safe(initStack);
   safe(initBrands);

@@ -3519,3 +3519,50 @@ html.wk-full-on, html.wk-full-on body { overflow: hidden; }
   overflow: hidden;
   white-space: nowrap;
 }
+
+/* Cinema Preloader */
+.avf-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #0a0a0f;
+  display: grid;
+  place-items: center;
+  transition: opacity .45s cubic-bezier(.22, 1, .36, 1), visibility .45s;
+}
+html.vt-in .avf-loader,
+html.pt-on .avf-loader,
+.avf-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.avf-loader__in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.avf-loader__in img {
+  width: min(38vw, 150px);
+  height: auto;
+  display: block;
+}
+.avf-loader__bar {
+  width: 110px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .12);
+  overflow: hidden;
+}
+.avf-loader__bar i {
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: var(--magma);
+  animation: avfLoadSlide .85s ease-in-out infinite alternate;
+}
+@keyframes avfLoadSlide {
+  0% { transform: translateX(-20%); }
+  100% { transform: translateX(145%); }
+}
