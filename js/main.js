@@ -1072,6 +1072,17 @@
       }, true);
     });
 
+    // Subtle scroll entrance for Founder section
+    safe(function () {
+      var fGrid = $('.founder-grid');
+      if (fGrid && motion && hasGsap) {
+        gsap.fromTo(fGrid, { y: 32 }, {
+          y: 0, duration: 0.75, ease: 'power3.out',
+          scrollTrigger: { trigger: fGrid, start: 'top 88%', once: true }
+        });
+      }
+    });
+
     var wrap = $('.fees__intro');
     if (!wrap || !motion) return;
     var row = $('.fees__row', wrap);
