@@ -396,6 +396,10 @@
     }
 
     afterJump.push(function () {
+      if (tl && tl.scrollTrigger) {
+        tl.progress(tl.scrollTrigger.progress);
+        if (tl.scrollTrigger.progress <= 0.002) { vs.p = 0; hero.style.visibility = 'visible'; }
+      }
       veilDrawn = vs.p; drawVeil(vs.p);
       if (tl.time() >= tl.labels.best - 0.08 || window.scrollY >= anchors['mejores-videos']() - 2) {
         onD = true; titleTl.pause().progress(1);
@@ -441,7 +445,10 @@
     onResizeW(function () { drawVeil(vs.p); });
     var veilDrawn = 0;
     gsap.ticker.add(function () {
-      if (window.scrollY <= 1 && tl && tl.progress() <= 0.002 && vs.p !== 0) vs.p = 0;
+      if (window.scrollY <= 2 && tl && tl.scrollTrigger && tl.scrollTrigger.progress <= 0.002) {
+        if (vs.p !== 0) vs.p = 0;
+        if (hero.style.visibility === 'hidden') hero.style.visibility = 'visible';
+      }
       if (vs.p !== veilDrawn) { veilDrawn = vs.p; drawVeil(vs.p); }
     });
 
@@ -449,6 +456,10 @@
 
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
+      onReverseComplete: function () {
+        vs.p = 0; veilDrawn = 0; drawVeil(0);
+        gsap.set(hero, { visibility: 'visible' });
+      },
       scrollTrigger: {
         trigger: intro,
         start: 'top top',
@@ -1098,6 +1109,10 @@
     gsap.set(media, { width: startW, height: function () { return startW() * 1.25; } });
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
+      onReverseComplete: function () {
+        vs.p = 0; veilDrawn = 0; drawVeil(0);
+        gsap.set(hero, { visibility: 'visible' });
+      },
       scrollTrigger: {
         trigger: wrap, start: 'top top',
         // el tramo crece con la línea de tiempo (la tarjeta se añade al final)
