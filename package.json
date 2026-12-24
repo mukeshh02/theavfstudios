@@ -1,0 +1,14 @@
+{
+  "name": "avf-studios-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AVF Studios — Creative Production website",
+  "scripts": {
+    "start": "node serve.cjs",
+    "dev": "node serve.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mukeshh02/theavfstudios.git"
+  }
+}

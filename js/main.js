@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    angelluis. — interacciones y animaciones
    Animaciones propias hechas con GSAP + ScrollTrigger (incluidos en js/vendor).
    Cada bloque va dentro de safe(): si uno falla, el resto sigue funcionando.
@@ -19,12 +19,7 @@
   // 02/12: móvil (menos de 900 px de ancho al cargar; lo marca la cabecera con
   // html.mob). Los ajustes de móvil cuelgan de esta variable: el ordenador sigue igual.
   var mob = doc.classList.contains('mob');
-  // en móvil no hay «Sobre mí»: sale del menú y los números se recolocan
-  if (mob) safe(function () {
-    var li = $('.island__list a[data-go="sobre-mi"]');
-    if (li && li.parentNode) li.parentNode.parentNode.removeChild(li.parentNode);
-    $$('.island__list a > span:first-child').forEach(function (sp, i) { sp.textContent = (i < 9 ? '0' : '') + (i + 1); });
-  });
+  // About us is shown on both desktop and mobile
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
   // 03/12 (2) móvil: en el iPhone la barra del navegador aparece y desaparece con
   // cada pequeño gesto y cambia el alto de la ventana. Eso no debe recalcular las
@@ -346,215 +341,48 @@
     if (!intro || !motion) return;
     var stage = $('.intro__stage', intro);
     var hero = $('.intro__hero', intro);
-    var media = $$('.intro__media', intro);
+    var media = $('.intro__media', intro);
     var veil = $('.intro__veil', intro);
-    var focus = $('.focus', intro);
-    var text = $('.focus__text', intro);
-    var thumb = $('.focus__thumb', intro);
     var about = $('.about', intro);
     var bestSec = $('.best');
     var frame = $('.about__frame', intro);
     var halfL = $('.about__half--l', intro);
     var halfR = $('.about__half--r', intro);
-    var pics = $$('.about__pic', intro);
-    var copy = $('.about__copy', intro);
-    var copyItems = Array.prototype.slice.call(copy.children);
-    // el título «Sobre mí» entra con la aparición de títulos (settle)
-    var aboutLabel = $('.label', copy);
-    var aboutSettle = settleTl(aboutLabel);
-    if (aboutSettle) copyItems = copyItems.filter(function (x) { return x !== aboutLabel; });
-    var words = splitWords(text);
+    var model = $('.about3d-model', intro);
+    var parallax = $('.about3d-parallax', intro);
+    var wordTop = $('.about3d-word--top', intro);
+    var wordLeft = $('.about3d-word--left', intro);
+    var wordRight = $('.about3d-word--right', intro);
+    var bioEl = $('.about3d-bio', intro);
+    var actionsEl = $('.about3d-actions', intro);
+    var glows = $('.about3d-glow', intro);
+    var stackEl = $('[data-stack]');
 
-    // Copia invisible del párrafo con la miniatura ya abierta: sirve para medir
-    // dónde acaba la miniatura y desde ahí hacer crecer la foto.
-    var ghost = text.cloneNode(true);
-    ghost.setAttribute('aria-hidden', 'true');
-    ghost.style.cssText = 'position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;';
-    var gThumb = $('.focus__thumb', ghost);
-    gThumb.style.visibility = 'hidden';
-    var inner = $('.focus__inner', intro);
-    inner.style.position = 'relative';
-    inner.appendChild(ghost);
-
-    var geo = {};
-    function measure() {
-      var fs = parseFloat(getComputedStyle(text).fontSize);
-      // ancho en 16:9 a partir del alto real de la miniatura (si no, del tamaño de letra)
-      var th = gThumb.getBoundingClientRect().height;
-      geo.tw = (th > 4 ? th : fs * 1.15) * 16 / 9;
-      geo.tm = fs * 0.3;
-      gThumb.style.width = geo.tw + 'px';
-      gThumb.style.marginRight = geo.tm + 'px';
-      // Alinear la copia con el párrafo real
-      ghost.style.top = text.offsetTop + 'px';
-      ghost.style.width = text.offsetWidth + 'px';
-      var s = stage.getBoundingClientRect();
-      var r = gThumb.getBoundingClientRect();
-      geo.l = r.left - s.left; geo.t = r.top - s.top; geo.w = r.width; geo.h = r.height;
-      geo.rad = fs * 0.2;
-      geo.sw = stage.clientWidth; geo.sh = stage.clientHeight;
-    }
-    measure();
-    ScrollTrigger.addEventListener('refreshInit', function () {
-      // medir con la animación en su estado inicial
-      measure();
-    });
-    // la miniatura recalcula su ancho (16:9) tras cada cambio de tamaño; si no,
-    // se quedaba con el ancho medido al abrir la página y podía verse cuadrada
-    ScrollTrigger.addEventListener('refresh', function () {
-      if (!thumbTl) return;
-      var pr = thumbTl.progress();
-      thumbTl.invalidate().progress(pr);
-    });
-
-    gsap.set(focus, { autoAlpha: 0 });
-    gsap.set(copyItems, { autoAlpha: 0, y: 34 });
-
-    /* C · al terminar la frase, la miniatura entra sola (no depende del scroll)
-       D · un poco más abajo, la imagen crece a pantalla completa, también sola,
-       con la misma curva suave que la transición del menú. Si se vuelve hacia
-       arriba, cada escena se deshace completa. */
-    var T1 = 2.75, T2 = 2.95;
-    var thumbImg = $('img', thumb);
-    // 1 · entrada rápida que frena despacio; las letras se desplazan con ella
-    var thumbTl = gsap.timeline({ paused: true })
-      .set(thumb, { visibility: 'visible' }, 0.001)
-      .fromTo(thumb, { width: 0, marginRight: 0 }, {
-        width: function () { return geo.tw; },
-        marginRight: function () { return geo.tm; },
-        duration: 1.0, ease: 'expo.out'
-      }, 0)
-      .fromTo(thumbImg, { scale: 1.5, filter: 'blur(6px)' }, { scale: 1, filter: 'blur(0px)', duration: 1.0, ease: 'expo.out' }, 0);
-    // 2 · la imagen crece a pantalla completa con curva en S y empuja la frase
-    //     hacia la derecha (la frase sale empujada, no se desvanece)
-    // La ampliación no cambia el tamaño real de la foto (eso obliga al navegador a
-    // recolocar y redibujar la imagen entera en cada fotograma y da tirones):
-    // la foto ocupa siempre la pantalla y se recorta con una ventana (clip-path)
-    // que va de la miniatura a la pantalla completa, mientras la imagen se escala
-    // con transform para verse entera dentro de esa ventana. Todo por GPU.
-    var picImgs = pics.map(function (pc) { return $('img', pc); });
-    var grow = { p: 0 }, winRight = 0, thumbRight = 0, growing = false;
-    // punto de partida = dónde está la miniatura AHORA (aunque aún esté entrando):
-    // así la foto nunca salta de tamaño al empezar a crecer ni al volver
-    function thumbBox() {
-      var s = stage.getBoundingClientRect(), r = thumb.getBoundingClientRect();
-      var ix = Number(gsap.getProperty(inner, 'x')) || 0;
-      if (r.width < 2 || r.height < 2) return { l: geo.l, t: geo.t, w: geo.w, h: geo.h };
-      return { l: r.left - s.left - ix, t: r.top - s.top, w: r.width, h: r.height };
-    }
-    function renderGrow() {
-      var W = stage.clientWidth, H = stage.clientHeight, p = grow.p;
-      var b0 = thumbBox();
-      var x = b0.l * (1 - p), y = b0.t * (1 - p);
-      var w = b0.w + (W - b0.w) * p, h = b0.h + (H - b0.h) * p;
-      var rad = geo.rad * (1 - p);
-      winRight = x + w; thumbRight = b0.l + b0.w;
-      // en reposo la foto grande ya está pintada (casi transparente) justo encima
-      // de la miniatura: así al empezar no hay un fotograma vacío mientras el
-      // navegador la prepara, que era el «microcorte». La miniatura se oculta en
-      // el mismo fotograma en que la foto grande pasa a verse.
-      frame.style.opacity = (p > 0 || growing) ? '1' : '0.001';
-      thumb.style.opacity = (p > 0 || growing) ? '0' : '';
-      if (p >= 1) { frame.style.clipPath = 'none'; picImgs.forEach(function (im) { im.style.transform = ''; im.style.width = ''; im.style.height = ''; im.style.maxWidth = ''; }); return; }
-      frame.style.clipPath = 'inset(' + y + 'px ' + (W - x - w) + 'px ' + (H - y - h) + 'px ' + x + 'px round ' + rad + 'px)';
-      var ar = 16 / 9, im0 = picImgs[0];
-      if (im0 && im0.naturalWidth) ar = im0.naturalWidth / im0.naturalHeight;
-      var px = isDesk() ? 0.5 : 0.42;
-      // caja que ocupa la imagen a pantalla completa (object-fit: cover)
-      var bw = Math.max(W, H * ar), bh = bw / ar, ox = (W - bw) * px, oy = (H - bh) * 0.5;
-      // la imagen mide lo que su contenido (sin recorte de object-fit): así en una
-      // pantalla vertical la foto no se queda en una tira estrecha al encogerse
-      var sc = Math.max(w / bw, h / bh);
-      var tx = x + (w - bw * sc) * px, ty = y + (h - bh * sc) * 0.5;
-      var tr = 'translate3d(' + tx + 'px,' + ty + 'px,0) scale(' + sc + ')';
-      var sw = bw + 'px', sh = bh + 'px';
-      void ox; void oy;
-      picImgs.forEach(function (im) {
-        if (im.style.width !== sw) { im.style.width = sw; im.style.height = sh; im.style.maxWidth = 'none'; }
-        im.style.transformOrigin = '0 0'; im.style.transform = tr;
+    // Mousemove 3D parallax on inner wrapper
+    if (parallax && window.matchMedia('(hover: hover)').matches) {
+      var tx = 0, ty = 0, cx = 0, cy = 0;
+      window.addEventListener('mousemove', function (e) {
+        var nx = (e.clientX / window.innerWidth - 0.5) * 2;
+        var ny = (e.clientY / window.innerHeight - 0.5) * 2;
+        tx = nx * 16; ty = ny * 10;
+      }, { passive: true });
+      gsap.ticker.add(function () {
+        cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+        parallax.style.transform = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0)';
       });
     }
-    function pushText() {
-      gsap.set(inner, { x: Math.max(0, winRight - thumbRight) });
-    }
-    gsap.set(frame, { left: 0, top: 0, width: '100%', height: '100%', borderRadius: 0, visibility: 'visible' });
-    picImgs.forEach(function (im) { if (im.decode) im.decode().catch(function () {}); });
-    var growTl = gsap.timeline({ paused: true,
-        onStart: function () { growing = true; renderGrow(); },
-        onReverseComplete: function () { growing = false; renderGrow(); gsap.set(inner, { visibility: 'visible' }); } })
-      .fromTo(grow, { p: 0 }, {
-        p: 1, duration: 1.4, ease: 'power3.inOut',
-        // 24/11: tras un salto del menú más abajo, al volver la frase se quedaba
-        // oculta: mientras la imagen no ocupa toda la pantalla, la frase se ve
-        onUpdate: function () { renderGrow(); pushText(); if (grow.p < 1 && inner.style.visibility === 'hidden') gsap.set(inner, { visibility: 'visible' }); }
-      }, 0)
-      // cuando la imagen ya ocupa todo, la frase (fuera de pantalla) se oculta del todo
-      .set(inner, { visibility: 'hidden' }, 1.4)
-      .fromTo(pics, { '--pic-fade': 0 }, { '--pic-fade': 1, duration: 0.6, ease: 'power2.out' }, 1.0)
-      .to(copyItems, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power2.out' }, 1.15);
-    if (aboutSettle) growTl.add(aboutSettle.paused(false), 1.0);
 
-    // Mientras una de las dos animaciones se reproduce, el scroll se queda quieto:
-    // la animación nunca se corta y para avanzar hay que volver a deslizar.
-    var lockY = null, lockT, lockEnd = 0, lastInput = 0;
-    function posFor(t) { var st = tl.scrollTrigger; return st.start + (st.end - st.start) * t / tl.duration(); }
-    function lockAt(y, secs) {
-      lockY = Math.round(y);
-      window.scrollTo(0, lockY);
-      clearTimeout(lockT);
-      lockEnd = performance.now() + secs * 1000 + 150;
-      lastInput = performance.now();
-      // se libera cuando la animación ha terminado Y el gesto (con su inercia)
-      // ha parado: así un solo deslizamiento nunca dispara dos pasos seguidos
-      (function check() {
-        var now = performance.now();
-        if (now >= lockEnd && now - lastInput > 220) { lockY = null; return; }
-        lockT = setTimeout(check, 60);
-      })();
-    }
-    // Un deslizamiento NUEVO (no la inercia del anterior) libera el bloqueo en
-    // cuanto la animación ha terminado: la inercia del trackpad va frenando, así
-    // que un impulso que vuelve a crecer es otro gesto de la persona.
-    var lastMag = 0, lastWheelT = 0;
-    function stop(e) {
-      if (lockY === null) return;
-      var now = performance.now();
-      if (e.type === 'wheel') {
-        var m = Math.abs(e.deltaY || 0);
-        var fresh = m > 6 && (m > lastMag * 1.6 || now - lastWheelT > 160);
-        lastMag = m; lastWheelT = now;
-        if (now >= lockEnd && fresh) { lockY = null; clearTimeout(lockT); return; }
-      }
-      lastInput = now; e.preventDefault();
-    }
-    window.addEventListener('touchstart', function () {
-      if (lockY !== null && performance.now() >= lockEnd) { lockY = null; clearTimeout(lockT); }
-    }, { passive: true });
-    window.addEventListener('wheel', stop, { passive: false });
-    window.addEventListener('touchmove', stop, { passive: false });
-    window.addEventListener('keydown', function (e) {
-      if (lockY !== null && /^(ArrowDown|ArrowUp|PageDown|PageUp|Space| |Home|End)$/.test(e.key)) e.preventDefault();
-    });
-    window.addEventListener('scroll', function () {
-      if (lockY !== null && Math.abs(window.scrollY - lockY) > 1) window.scrollTo(0, lockY);
-    }, { passive: true });
-
-    // 3 · la imagen se abre como dos puertas con algo de profundidad y deja ver
-    //     la pila de vídeos, que ya está centrada y se acerca un poco
-    var bestTitle = $$('.best__title span');
-    // 4 · al seguir deslizando aparece «Mejores vídeos»
+    var bestTitle = $('.best__title span');
     var titleTl = gsap.timeline({ paused: true });
-    // misma entrada que la frase de Enfoque: sube y pasa de borrosa a nítida,
-    // primero la palabra de arriba y luego la de abajo
     var bestSettle = bestTitle.length ? settleTl($('.best__title'), bestTitle) : null;
     if (bestSettle) titleTl.add(bestSettle.paused(false), 0);
     else if (bestTitle.length) {
-      // estado inicial explícito: el título está oculto hasta que se abren las puertas
       gsap.set(bestTitle, { y: 36, autoAlpha: 0, filter: 'blur(10px)' });
       titleTl.fromTo(bestTitle, { y: 36, autoAlpha: 0, filter: 'blur(10px)' }, {
         y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.8, ease: 'power2.out', stagger: 0.18, immediateRender: true
       });
     }
+
     var onC = false, onD = false;
     function setOpen(on) {
       if (on === onC) return;
@@ -562,9 +390,6 @@
       intro.setAttribute('data-theme', on ? 'light' : 'dark');
       intro.classList.toggle('is-done', on);
     }
-    // 4 · cuando las puertas terminan de abrirse aparece «Mejores vídeos» y, al volver
-    //     hacia arriba, sale con la misma animación al revés. No bloquea el scroll:
-    //     desde aquí se puede seguir deslizando con total libertad.
     function syncTitle(on) {
       if (on === onD) return;
       onD = on;
@@ -572,9 +397,6 @@
       if (on) titleTl.play(); else titleTl.reverse();
     }
 
-    // tras cualquier salto (menú o volver desde Trabajos) el título queda puesto si
-    // la página ha caído en Mejores vídeos o más abajo (30/11: al volver de
-    // Trabajos se quedaba escondido)
     afterJump.push(function () {
       if (tl.time() >= tl.labels.best - 0.08 || window.scrollY >= anchors['mejores-videos']() - 2) {
         onD = true; titleTl.pause().progress(1);
@@ -584,22 +406,23 @@
     var bestHold = null;
     function holdBest(on) {
       if (!bestSec) return;
-      if (!bestHold) { bestHold = document.createElement('div'); bestHold.className = 'best-hold'; bestHold.setAttribute('aria-hidden', 'true'); bestSec.parentNode.insertBefore(bestHold, bestSec); }
+      if (!bestHold) {
+        bestHold = document.createElement('div');
+        bestHold.className = 'best-hold';
+        bestHold.setAttribute('aria-hidden', 'true');
+        bestSec.parentNode.insertBefore(bestHold, bestSec);
+      }
       if (on) { bestHold.style.height = bestSec.offsetHeight + 'px'; bestHold.style.display = 'block'; bestSec.classList.add('is-held'); }
       else { bestSec.classList.remove('is-held'); bestHold.style.display = 'none'; }
       applyRamp();
     }
-    // Salida de Mejores vídeos: en el último tramo del anclaje la sección empieza a
-    // subir poco a poco (de quieta a la velocidad del scroll) para que la salida
-    // no arranque de golpe. PULL coincide con --best-pull del CSS.
-    // si cambia el tamaño de la pila (ventana, fuentes…), el hueco que la sustituye
-    // mientras está fija se actualiza antes de recalcular las posiciones
     function syncHold() { if (bestHold && bestSec.classList.contains('is-held')) bestHold.style.height = bestSec.offsetHeight + 'px'; }
     ScrollTrigger.addEventListener('refreshInit', syncHold);
     if (window.ResizeObserver && bestSec) new ResizeObserver(function () {
       if (!bestHold || !bestSec.classList.contains('is-held')) return;
       if (bestHold.offsetHeight !== bestSec.offsetHeight) { syncHold(); ScrollTrigger.refresh(); }
     }).observe(bestSec);
+
     var RAMP = 320, PULL = 160;
     function applyRamp() {
       if (!bestSec) return;
@@ -611,169 +434,74 @@
       }
       gsap.set(bestSec, { y: y });
     }
-    var onA = false, onB = false;
-    function run(anim, on, at) {
-      if (introInstant) { anim.pause().progress(on ? 1 : 0); if (anim === growTl) pushText(); return; }
-      var secs = anim.duration() * (on ? 1 - anim.progress() : anim.progress());
-      lockAt(at === 'title' ? tl.scrollTrigger.end + 16 : (at === 'end' ? tl.scrollTrigger.end : posFor(at)), secs);
-      if (on) anim.play(); else anim.reverse();
-    }
-    function syncScenes(t) {
-      // móvil: sin «Sobre mí», así que no hay miniatura ni foto que crece
-      if (mob) return;
-      // red de seguridad: por encima de la frase, la miniatura y la imagen grande
-      // siempre están recogidas (aunque el scroll haya ido muy rápido)
-      if (t < T1 - 0.15 && (onA || onB || growing || thumbTl.progress() > 0 || growTl.progress() > 0)) {
-        thumbTl.pause().progress(0); growTl.pause().progress(0);
-        grow.p = 0; growing = false; renderGrow();
-        gsap.set(thumb, { visibility: 'hidden', opacity: 1 });
-        gsap.set(inner, { x: 0, visibility: 'visible' });
-        titleTl.pause().progress(0); onD = false;
-        onA = false; onB = false;
-        if (lockY !== null) { lockY = null; clearTimeout(lockT); }
-        return;
-      }
-      if (lockY !== null) return;
-      // si se llega más allá de Sobre mí de golpe (barra de scroll, tecla Fin…),
-      // la miniatura y la ampliación quedan hechas sin bloquear ni hacer volver
-      if (tl.labels.split && t >= tl.labels.split && (!onA || !onB)) {
-        thumbTl.pause().progress(1);
-        if (growTl.progress() === 0) { measure(); growTl.invalidate(); }
-        growTl.pause().progress(1); pushText();
-        onA = true; onB = true;
-        // 24/11: el salto del menú a Mejores vídeos pasa por aquí: el título
-        // también queda ya puesto (antes se quedaba escondido)
-        if (t >= tl.labels.best - 0.08) syncTitle(true);
-        return;
-      }
-      var a = t >= T1, b = t >= T2;
-      if (introInstant) {
-        // salto desde el menú: todo directamente en su estado final, sin animación
-        if (b && growTl.progress() === 0) { measure(); growTl.invalidate(); }
-        var d = t >= tl.labels.best - 0.08;
-        onA = a; onB = b; onD = d;
-        thumbTl.pause().progress(a ? 1 : 0);
-        growTl.pause().progress(b ? 1 : 0);
-        titleTl.pause().progress(d ? 1 : 0);
-        if (b) pushText();
-        else {
-          grow.p = 0; growing = false; renderGrow();
-          gsap.set(thumb, { opacity: 1, visibility: a ? 'visible' : 'hidden' });
-          gsap.set(inner, { x: 0, visibility: 'visible' });
-        }
-        return;
-      }
-      // un paso cada vez y en orden: al subir se deshace primero la ampliación
-      if (onB && !b) { onB = false; run(growTl, false, T2 - 0.03); return; }
-      if (onA && !a) { onA = false; run(thumbTl, false, T1 - 0.03); return; }
-      if (!onA && a) { onA = true; run(thumbTl, true, T1 + 0.03); return; }
-      if (!onB && b) {
-        // la miniatura siempre termina antes de crecer
-        thumbTl.progress(1);
-        if (growTl.progress() === 0) { measure(); growTl.invalidate(); }
-        onB = true; run(growTl, true, T2 + 0.03); return;
-      }
-    }
+
+    var vs = { p: 0 };
+    var drawVeil0 = veilPainter(veil, mob ? { fill: '#0a0a0f', soft: true, lift: 0.07 } : { fill: '#0a0a0f' });
+    var drawVeil = drawVeil0;
+    drawVeil(0);
+    onResizeW(function () { drawVeil(vs.p); });
+    var veilDrawn = 0;
+    gsap.ticker.add(function () { if (vs.p !== veilDrawn) { veilDrawn = vs.p; drawVeil(vs.p); } });
+
+    gsap.set(frame, { left: 0, top: 0, width: '100%', height: '100%', borderRadius: 0, visibility: 'hidden', opacity: 1, clipPath: 'none' });
 
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: intro,
         start: 'top top',
-        end: function () { return '+=' + Math.round(window.innerHeight * (isDesk() ? 4.25 : 3.75)); },
+        end: function () { return '+=' + Math.round(window.innerHeight * 3.0); },
         pin: stage,
         refreshPriority: 10,
-        scrub: 0.7,
+        scrub: 0.65,
         invalidateOnRefresh: true,
         anticipatePin: 1,
-        // Mejores vídeos queda fija detrás de las puertas mientras dura el anclaje
-        // (posición fija del navegador, no se recoloca a mano en cada fotograma)
         onToggle: function (self) { holdBest(self.isActive); },
+        onLeaveBack: function () {
+          vs.p = 0; veilDrawn = 0; drawVeil(0);
+          gsap.set(hero, { visibility: 'visible' });
+        },
         onUpdate: function (self) {
           var t = self.progress * tl.duration();
-          introPhase = t < 1.5 ? 'inicio' : (t < T2 ? 'enfoque' : (t < tl.labels.split + 0.9 ? (mob ? 'enfoque' : 'sobre-mi') : 'mejores-videos'));
-          syncScenes(t);
-          setOpen(t >= tl.labels.split + 0.6);
-          about.classList.toggle('is-live', t >= T2 - 0.4 && !onC);
+          introPhase = t < 1.0 ? 'inicio' : (t < tl.labels.split + 0.7 ? 'sobre-mi' : 'mejores-videos');
+          setOpen(self.progress > 0.92);
+          about.classList.toggle('is-live', self.progress > 0.3 && !onC);
         }
       }
     });
 
     tl.eventCallback('onUpdate', function () {
-      // el título sale una sola vez: al volver hacia arriba se queda (las puertas
-      // lo tapan) y solo se reinicia, sin animación, al regresar a Enfoque o antes
-      if (lockY === null && !introInstant) {
+      if (!introInstant) {
         var tt = tl.time();
         if (tt >= tl.labels.best - 0.08) syncTitle(true);
         else if (tt < tl.labels.about && onD) { onD = false; titleTl.pause().progress(0); }
       }
     });
 
-    // A · el fundido negro con borde magma sube y cubre la portada
-    var vs = { p: 0 };
-    // 02/12 (3) móvil: aura más ancha y más suave
-    var drawVeil0 = veilPainter(veil, mob ? { soft: true, lift: 0.07 } : undefined);
-    // 02/12 móvil: en reposo el aura queda más baja (solo en la camiseta, sin
-    // tocar la cara); al avanzar llega igual a cubrir toda la pantalla
-    var VEIL_LOW = 0;   // 03/12 (7): ya no se baja; ahora sube (lift)
-    var drawVeil = mob ? function (p) { drawVeil0(p * (1 + VEIL_LOW) - VEIL_LOW); } : drawVeil0;
-    drawVeil(0);
-    onResizeW(function () { drawVeil(vs.p); });
-    // el aura se pinta en cada fotograma si su valor ha cambiado: los saltos desde
-    // el menú no lanzan los avisos de la animación y la portada podía quedarse
-    // pintada encima de Enfoque (la foto aparecía «en la portada»)
-    var veilDrawn = 0;
-    gsap.ticker.add(function () { if (vs.p !== veilDrawn) { veilDrawn = vs.p; drawVeil(vs.p); } });
-    tl.to(vs, { p: 1, duration: 1.5 }, 0)
-      .to(media, { scale: 1.08, duration: 1.5 }, 0)
-      .set(focus, { autoAlpha: 1 }, 1.1)
-      // el párrafo entra suave (sube y se enfoca) antes de iluminarse
-      // 03/12 (8) móvil: «Mi enfoque» / «Mi visión» suben a la vez que la frase
-      // 03/12 móvil: sin desenfoque (en el iPhone daba tirones y dejaba ver la foto de detrás)
-      .fromTo(mob ? [text, $('.focus__tags', intro)] : text, mob ? { autoAlpha: 0, y: 36 } : { autoAlpha: 0, y: 36, filter: 'blur(10px)' }, mob ? {
-        autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out'
-      } : {
-        autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.55, ease: 'power2.out'
-      }, 1.1)
-      // B · la frase se ilumina en blanco con el scroll
-      .to(words, { opacity: 1, duration: 0.2, stagger: { each: 0.95 / words.length } }, 1.4)
-      .addLabel('focus', 2.6)
-      // C y D (miniatura y ampliación) van por tiempo, fuera del scroll: ver syncScenes
-      .to({}, { duration: T2 + 0.3 - 2.6 }, 2.6)
-      .addLabel('about', T2 + 0.1)
-      // E · la imagen se abre como dos puertas, al ritmo del scroll, con un giro 3D
-      //     mínimo y alejándose un poco; el texto va pegado a la puerta derecha y
-      //     detrás aparece la pila de vídeos, que se acerca
-      .addLabel('split', T2 + 0.3)
-      .set(hero, { autoAlpha: 0 }, 'split');
-    // 03/12 (2) móvil: con el aura ya cubriendo toda la pantalla, la foto se oculta
-    // del todo: en el iPhone se transparentaba detrás de la frase (recuadros grises)
-    if (mob) tl.set(hero, { autoAlpha: 0 }, 1.52);
-    if (mob) tl
-      .fromTo(inner, { yPercent: 0, autoAlpha: 1 }, { yPercent: -18, autoAlpha: 0, duration: 0.8, ease: 'power1.in', immediateRender: false }, 'split')
-      .fromTo(stage, { backgroundColor: 'rgba(26,26,28,1)', boxShadow: '0px 320px 0px 0px rgba(26,26,28,1)' }, { backgroundColor: 'rgba(26,26,28,0)', boxShadow: '0px 320px 0px 0px rgba(26,26,28,0)', duration: 1.2, ease: 'sine.inOut', immediateRender: false }, tl.labels.split + 0.2);
-    else tl
+    tl
+      .to(vs, { p: 1, duration: 1.0 }, 0)
+      .to(media, { scale: 1.08, duration: 1.0 }, 0)
+      .fromTo(model, { y: function () { return window.innerHeight * 1.08; } }, { y: 0, duration: 1.0, ease: 'none' }, 0)
+      .set(frame, { visibility: 'visible' }, 1.0)
+      .set(hero, { visibility: 'hidden' }, 1.0)
+      .fromTo(glows, { scale: 0 }, { scale: 1, duration: 0.4, ease: 'power2.out' }, 1.0)
+      .fromTo(wordTop, { y: function () { return -window.innerHeight * 0.45; } }, { y: 0, duration: 0.55, ease: 'power3.out' }, 1.0)
+      .fromTo(wordLeft, { x: function () { return -window.innerWidth * 0.55; } }, { x: 0, duration: 0.55, ease: 'power3.out' }, 1.04)
+      .fromTo(wordRight, { x: function () { return window.innerWidth * 0.55; } }, { x: 0, duration: 0.55, ease: 'power3.out' }, 1.04)
+      .fromTo([bioEl, actionsEl], { y: 140 }, { y: 0, duration: 0.45, ease: 'power3.out' }, 1.15)
+      .addLabel('about', 1.6)
+      .to({}, { duration: 0.45 }, 1.6)
+      .addLabel('split', 2.05)
       .set(stage, { backgroundColor: 'rgba(245,244,241,0)' }, 'split')
-      .fromTo(halfL, { xPercent: 0, rotationY: 0, z: 0, transformOrigin: '0% 50%', transformPerspective: 2000 }, {
-        xPercent: -60, rotationY: 6, z: -60, transformOrigin: '0% 50%', transformPerspective: 2000,
-        duration: 1.4, ease: 'sine.inOut', immediateRender: false
-      }, 'split')
-      .fromTo(halfR, { xPercent: 0, rotationY: 0, z: 0, transformOrigin: '100% 50%', transformPerspective: 2000 }, {
-        xPercent: 60, rotationY: -6, z: -60, transformOrigin: '100% 50%', transformPerspective: 2000,
-        duration: 1.4, ease: 'sine.inOut', immediateRender: false
-      }, 'split')
-      .fromTo(copy, { x: 0, rotationY: 0, z: 0, transformOrigin: '100% 50%', transformPerspective: 2000 }, {
-        x: function () { return stage.clientWidth * 0.60; }, rotationY: -6, z: -60,
-        transformOrigin: '100% 50%', transformPerspective: 2000,
-        duration: 1.4, ease: 'sine.inOut', immediateRender: false
-      }, 'split')
-      // en móvil el texto ocupa todo el ancho: se desvanece pronto para no tapar la pila
-      .fromTo(copy, { opacity: 1 }, { opacity: function () { return isDesk() ? 1 : 0; }, duration: 0.5, ease: 'power1.out', immediateRender: false }, 'split');
-    var stackEl = $('[data-stack]');
-    if (stackEl) tl.fromTo(stackEl, { scale: 0.86 }, { scale: 1, duration: 1.4, ease: 'sine.out' }, 'split');
-    // F · con la pila ya abierta, un tramo más de scroll en el que no se mueve nada:
-    //     así cuesta un poco salir de Mejores vídeos y da tiempo a verla
-    tl.addLabel('best', tl.labels.split + 1.4).to({}, { duration: 1.0 }, 'best');
+      .to(glows, { scale: 0, duration: 0.35, ease: 'sine.in' }, 'split')
+      .to(wordTop, { y: function () { return -window.innerHeight * 0.55; }, duration: 0.75, ease: 'sine.inOut' }, 'split')
+      .to(model, { y: function () { return window.innerHeight * 1.1; }, duration: 0.85, ease: 'sine.inOut' }, 'split')
+      .to([wordLeft, bioEl], { x: function () { return -window.innerWidth * 0.65; }, duration: 0.85, ease: 'sine.inOut' }, 'split')
+      .to([wordRight, actionsEl], { x: function () { return window.innerWidth * 0.65; }, duration: 0.85, ease: 'sine.inOut' }, 'split')
+      .fromTo(halfL, { xPercent: 0, rotationY: 0, z: 0, transformOrigin: '0% 50%', transformPerspective: 2000 }, { xPercent: -100, rotationY: 6, z: -60, duration: 1.0, ease: 'sine.inOut' }, 'split')
+      .fromTo(halfR, { xPercent: 0, rotationY: 0, z: 0, transformOrigin: '100% 50%', transformPerspective: 2000 }, { xPercent: 100, rotationY: -6, z: -60, duration: 1.0, ease: 'sine.inOut' }, 'split');
+    if (stackEl) tl.fromTo(stackEl, { scale: 0.88 }, { scale: 1, duration: 1.0, ease: 'sine.out' }, 'split');
+    tl.addLabel('best', tl.labels.split + 1.0).to({}, { duration: 0.6 }, 'best');
 
     var st = tl.scrollTrigger;
     ScrollTrigger.create({
@@ -785,10 +513,8 @@
     });
     var at = function (label) { return function () { return st.start + (st.end - st.start) * (tl.labels[label] / tl.duration()); }; };
     anchors['inicio'] = function () { return 0; };
-    anchors['enfoque'] = at('focus');
     anchors['sobre-mi'] = at('about');
     anchors['mejores-videos'] = at('best');
-    // último punto en el que Mejores vídeos sigue quieta en pantalla (antes de soltarse)
     anchors['mejores-videos-fin'] = function () { return st.end - RAMP; };
   }
 
@@ -2642,3 +2368,4 @@
   if (document.fonts && document.fonts.ready && hasGsap) document.fonts.ready.then(function () { ScrollTrigger.refresh(); reBack(); });
   updateHeader();
 })();
+

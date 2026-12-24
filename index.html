@@ -21,6 +21,9 @@
   <link rel="preload" href="fonts/InterTight-Variable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css?v=avf-original-intro-25">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@800&display=swap" rel="stylesheet">
   <style>
 /* Se inserta dentro de <head> de cada página (construir.py, {{VT_CSS}}):
    el navegador tiene que conocer estas reglas antes de pintar la página nueva. */
@@ -137,7 +140,7 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
       <div class="island__panel">
         <div class="island__head"><span>Sections</span><button class="island__close" type="button">Close</button></div>
         <ul class="island__list" id="menu-list">
-          <li><a href="#inicio" data-go="inicio"><span>01</span>Home</a></li><li><a href="#enfoque" data-go="enfoque"><span>02</span>Approach</a></li><li><a href="#sobre-mi" data-go="sobre-mi"><span>03</span>About us</a></li><li><a href="#mejores-videos" data-go="mejores-videos"><span>04</span>Featured videos</a></li><li><a href="#marcas" data-go="marcas"><span>05</span>Results</a></li><li><a href="#servicios" data-go="servicios"><span>06</span>Services</a></li><li><a href="#proceso" data-go="proceso"><span>07</span>Process</a></li><li><a href="#tarifas" data-go="tarifas"><span>08</span>Behind the scenes</a></li><li><a href="#contacto" data-go="contacto"><span>09</span>Contact</a></li><li class="island__work"><a href="trabajos.html" data-go="trabajos"><span>11</span>Work<i class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li>
+          <li><a href="#inicio" data-go="inicio"><span>01</span>Home</a></li><li><a href="#sobre-mi" data-go="sobre-mi"><span>02</span>About us</a></li><li><a href="#mejores-videos" data-go="mejores-videos"><span>03</span>Featured videos</a></li><li><a href="#marcas" data-go="marcas"><span>04</span>Results</a></li><li><a href="#servicios" data-go="servicios"><span>05</span>Services</a></li><li><a href="#proceso" data-go="proceso"><span>06</span>Process</a></li><li><a href="#tarifas" data-go="tarifas"><span>07</span>Behind the scenes</a></li><li><a href="#contacto" data-go="contacto"><span>08</span>Contact</a></li><li class="island__work"><a href="trabajos.html" data-go="trabajos"><span>09</span>Work<i class="cta-btn__ic" aria-hidden="true"><svg class="cta-btn__a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg class="cta-btn__a2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></li>
         </ul>
       </div>
     </nav>
@@ -182,29 +185,35 @@ html.vt-hold #main, html.vt-hold .footer, html.vt-hold body > footer { visibilit
       <div class="intro__veil" aria-hidden="true"><canvas></canvas></div>
     </div>
 
-    <div class="focus" id="enfoque" data-name="Approach" role="region" aria-label="Approach">
-      <div class="focus__inner">
-        <div class="focus__tags"><span>Our approach</span><span>Our vision</span></div>
-        <p class="focus__text"><span class="focus__thumb" aria-hidden="true"><img src="assets/img/avf-about-wide.webp" alt=""></span>Every story starts with a vision. We bring it to life through cinematic craft.</p>
-      </div>
-    </div>
     <div class="about" id="sobre-mi" data-name="Sobre mí">
       <div class="about__frame" aria-hidden="true">
-        <div class="about__half about__half--l"><div class="about__pic"><img src="assets/img/avf-about-wide.webp" alt=""></div></div>
-        <div class="about__half about__half--r"><div class="about__pic"><img src="assets/img/avf-about-wide.webp" alt=""></div></div>
+        <div class="about__half about__half--l"><div class="about__pic"></div></div>
+        <div class="about__half about__half--r"><div class="about__pic"></div></div>
       </div>
-      <div class="about__grid">
-        <div class="about__photo"><img src="assets/img/avf-about-wide.webp" alt="Cinematographer operating a cinema camera in black and white" loading="lazy"></div>
-        <div class="about__copy">
-          <h2 class="label">About us</h2>
-          <p>AVF Studios is a creative production studio specializing in filmmaking, commercial production, and post-production.</p>
-          <p>We bring stories to life through cinematic visuals, creative direction, editing, colour grading, VFX, and sound design.</p>
-          <nav class="about__links footer__links" aria-label="Social links and email">
-            <a class="soc" href="https://youtube.com/playlist?list=PLzLzzfbcCUXp7XXc_8rEUxQbbPR1Gi-3j" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>YouTube</a>
-        
-        <a class="soc" href="mailto:Theavfstudio@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Theavfstudio@gmail.com</a>
-          </nav>
+
+      <div class="about3d-glow about3d-glow--a" aria-hidden="true"></div>
+      <div class="about3d-glow about3d-glow--b" aria-hidden="true"></div>
+
+      <div class="about3d-type" aria-hidden="true">
+        <p class="about3d-word about3d-word--top">ABOUT US</p>
+        <div class="about3d-line">
+          <p class="about3d-word about3d-word--left">AVF</p>
+          <p class="about3d-word about3d-word--right">STUDIOS</p>
         </div>
+      </div>
+
+      <div class="about3d-model">
+        <div class="about3d-parallax">
+          <img src="assets/img/avf-3d-cameraman.png" alt="3D filmmaker holding a cinema camera">
+        </div>
+      </div>
+
+      <div class="about3d-footer">
+        <p class="about3d-bio"><strong>AVF Studios</strong> — Creative production studio in Durg, Chhattisgarh. Filmmaking, commercial production, editing, colour grading, VFX &amp; sound design.</p>
+        <nav class="about3d-actions about__links footer__links" aria-label="Social links and email">
+          <a class="soc" href="https://youtube.com/playlist?list=PLzLzzfbcCUXp7XXc_8rEUxQbbPR1Gi-3j" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>YouTube</a>
+          <a class="soc" href="mailto:Theavfstudio@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Theavfstudio@gmail.com</a>
+        </nav>
       </div>
     </div>
   </div>
