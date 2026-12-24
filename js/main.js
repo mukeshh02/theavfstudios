@@ -493,6 +493,7 @@
       .addLabel('about', 1.6)
       .to({}, { duration: 0.45 }, 1.6)
       .addLabel('split', 2.05)
+      .set(hero, { visibility: 'hidden' }, 'split')
       .set(stage, { backgroundColor: 'rgba(10,10,15,0)' }, 'split')
       .to(glows, { scale: 0, duration: 0.35, ease: 'sine.in' }, 'split')
       .to(wordTop, { y: function () { return -window.innerHeight * 0.55; }, duration: 0.75, ease: 'sine.inOut' }, 'split')
